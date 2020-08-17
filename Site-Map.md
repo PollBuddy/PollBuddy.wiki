@@ -1,0 +1,2 @@
+# Site Maps
+This page will serve as a reference to other projects who may be interested in creating a site map. It will outline the steps to creating a site map and the steps taken to create the Poll Buddy Site Map. 
