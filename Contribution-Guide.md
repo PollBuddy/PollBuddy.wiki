@@ -21,7 +21,38 @@ After looking through the list of issues and choosing an issue you would like to
 [insert an image that shows issue's page and how to assign yourself to issue?]
 
 ## Start working on your issue
-To start working on your issue, make sure that you have [cloned](https://github.com/PollBuddy/PollBuddy/wiki/Installation-Instructions) the Poll Buddy repo onto your computer.
+To start working on your issue, make sure that you have [cloned](https://github.com/PollBuddy/PollBuddy/wiki/Installation-Instructions) the Poll Buddy repo onto your computer. 
 
 #### Making a branch
-Navigate to the Poll Buddy repository directory on your 
+Navigate to the Poll Buddy repository directory on your computer if you are not already there. 
+In GitHub branches allow you to make changes to the repository and test them locally without changing the code that is already in the repo.
+
+To make a branch type in the terminal:
+```
+git checkout -b name-of-your-branch
+```
+
+Another way to make branches and commits is to download [GitHub Desktop](https://desktop.github.com/). GitHub Desktop will help you make your branches and commit your changes without having to work with the terminal. To make an branch on GitHub Desktop, make sure that you're in the Poll Buddy repository. Then, at the top of the page click `Current Branch` and then `New Branch`. 
+
+[Insert image on how to get branch on GitHub Desktop?]
+
+Then you can name your branch and choose a branch to base this branch off of. Here, it is ok to choose 'master' unless the issue you need to build off work you have done on another branch you have. Then choose `Create branch`.
+
+[show image on naming branch and choosing which to base it off of?]
+
+#### Start making commits
+
+Now you can start working on your issue in any text editor. After making some changes you can commit the changes to your branch. Make sure to commit as often as you can just in case you lose anything on your computer. 
+
+If you made a new file and would like to add that to the repo in the terminal you would type:
+```
+git add file-name
+```
+To commit your changes type:
+```
+git commit -m "Short message about changes you made here"
+```
+
+On GitHub Desktop it should show you the changes you made in the main window. On the lower left corner there should be a section where you can make your commit. In the text box next to your GitHub profile picture you can include your commit message (short description on what you did) and then you can click `commit to branch-name`.
+
+[image on where to commit on git desktop]
