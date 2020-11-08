@@ -56,3 +56,20 @@ git commit -m "Short message about changes you made here"
 On GitHub Desktop it should show you the changes you made in the main window. On the lower left corner there should be a section where you can make your commit. In the text box next to your GitHub profile picture you can include your commit message (short description on what you did) and then you can click `commit to branch-name`.
 
 [image on where to commit on git desktop]
+
+## Push branch to the repo
+
+Publish your branch to the repo so then you can make a pull request later on. After pushing your branch you will still be able to make commits which you can use to put on your status updates for RCOS. Pushing your branch now won't automatically implement your changes to the official Poll Buddy repo and code.
+
+To push the branch from the terminal type:
+```
+git push origin name-of-your-branch
+```
+
+On Git Desktop you should see an option to `Publish Branch` after you commit your latest changes. You can just click this to push your branch.
+
+[image that shows publish branch on Git Desktop?]
+
+## Make a Pull Request
+
+When you are done working on your issue and have fully tested out that it works locally, you can make a pull request to merge your changes to the official repo.
