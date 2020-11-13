@@ -73,3 +73,28 @@ On Git Desktop you should see an option to `Publish Branch` after you commit you
 ## Make a Pull Request
 
 When you are done working on your issue and have fully tested out that it works locally, you can make a pull request to merge your changes to the official repo.
+
+On the GitHub repo you can click `Branches` and find your branch and click `Open` to open a pull request.
+
+Alternatively you can go to the `Pull Requests` tab and click `New Pull Request`. For the `base`, you should put either `frontend` or `backend` depending on what your issue is. For `compare`, you choose the name of your branch that you should have already pushed to the repo. Then click `Create pull request`.
+
+Either way you want to make sure that the base branch that your pull request will be merged to is either `frontend` or `backend`.
+
+[image on how to check if frontend or backend?]
+
+Now you should see a screen where you can fill out information about your pull request. Follow the instructions in the box to describe what you did, the type of issue you fixed, which issue this pull request closes, etc. 
+
+[image of pull request page here?]
+
+Now you have to assign at least two people to review your pull request. One of these people has to be the project manager. 
+
+Once your are done describing your pull request and assigning people to review it your can click `Create pull request`. 
+
+After making your pull request you can still make edits and commits to this branch. Sometimes reviewers will request changes and you can make those changes and push them without having to make another pull request. Make sure to leave a comment in the pull request that you made changes and committed them so the reviewers know. 
+
+Once the project manager and other team members think that the pull request is good and completed, it will be merged to the repo.
+
+## What to do next
+
+Now that the pull request is submitted and is being reviewed, you can go to the issues tab and pick out another issue that interests you and start working on that!
+
