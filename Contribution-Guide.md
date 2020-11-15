@@ -16,7 +16,7 @@ Each issue has at least one label that tells you what kind of issue it is (front
 [insert an image that shows where the labels, milestones, filters are?]
 
 #### Assign yourself to an issue
-After looking through the list of issues and choosing an issue you would like to work on, go to the issue's page by clicking on the issue name. On the issue's page, click on `Assignees` on the sidebar and choose your GitHub username to assign yourself to this issue.
+After looking through the list of issues and choosing an issue you would like to work on, go to the issue's page by clicking on the issue name. On the issue's page, click on `Assignees` on the sidebar and choose your GitHub username to assign yourself to this issue. Make sure that no one else is already assigned to the issue.
 
 [insert an image that shows issue's page and how to assign yourself to issue?]
 
@@ -36,7 +36,7 @@ Another way to make branches and commits is to download [GitHub Desktop](https:/
 
 [Insert image on how to get branch on GitHub Desktop?]
 
-Then you can name your branch and choose a branch to base this branch off of. Here, it is ok to choose 'master' unless the issue you need to build off work you have done on another branch you have. Then choose `Create branch`.
+Then you can name your branch and choose a branch to base this branch off of. Here, it is ok to choose `master` unless the issue you need to build off work you have done on another branch you have. Then choose `Create branch`.
 
 [show image on naming branch and choosing which to base it off of?]
 
