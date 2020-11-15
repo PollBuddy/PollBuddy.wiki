@@ -1,5 +1,3 @@
-***still a work in progress
-
 For new Poll Buddy members, here's how to start making your first contributions:
 ***
 
@@ -13,12 +11,16 @@ On our GitHub page you can go to the Issues tab and look through the different i
 #### Labels
 Each issue has at least one label that tells you what kind of issue it is (frontend, backend, documentation, etc.). You can filter by label so it will be easier to see the issues that deal with what you are interested in. Each issue is also a part of a milestone (October 2020, November 2020, etc.). Ideally, you should pick issues that have older milestones. 
 
-[insert an image that shows where the labels, milestones, filters are?]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/issuespage.png" width="80%" title="Issues Page">
+</p>
 
 #### Assign yourself to an issue
 After looking through the list of issues and choosing an issue you would like to work on, go to the issue's page by clicking on the issue name. On the issue's page, click on `Assignees` on the sidebar and choose your GitHub username to assign yourself to this issue. Make sure that no one else is already assigned to the issue.
 
-[insert an image that shows issue's page and how to assign yourself to issue?]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/issuesassignment.png" width="80%" title="Issues Assignment Page">
+</p>
 
 ## Start working on your issue
 To start working on your issue, make sure that you have [cloned](https://github.com/PollBuddy/PollBuddy/wiki/Installation-Instructions) the Poll Buddy repo onto your computer. 
@@ -34,11 +36,15 @@ git checkout -b name-of-your-branch
 
 Another way to make branches and commits is to download [GitHub Desktop](https://desktop.github.com/). GitHub Desktop will help you make your branches and commit your changes without having to work with the terminal. To make an branch on GitHub Desktop, make sure that you're in the Poll Buddy repository. Then, at the top of the page click `Current Branch` and then `New Branch`. 
 
-[Insert image on how to get branch on GitHub Desktop?]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/makenewbranchgitdesktop.png" width="80%" title="Make new branches on Git Desktop">
+</p>
 
 Then you can name your branch and choose a branch to base this branch off of. Here, it is ok to choose `master` unless the issue you need to build off work you have done on another branch you have. Then choose `Create branch`.
 
-[show image on naming branch and choosing which to base it off of?]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/naming_branch_on_gitdesktop.png" width="80%" title="Create branch on Git Desktop">
+</p>
 
 #### Start making commits
 
@@ -55,7 +61,9 @@ git commit -m "Short message about changes you made here"
 
 On GitHub Desktop it should show you the changes you made in the main window. On the lower left corner there should be a section where you can make your commit. In the text box next to your GitHub profile picture you can include your commit message (short description on what you did) and then you can click `commit to branch-name`.
 
-[image on where to commit on git desktop]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/commit-gitdesktop.png" width="80%" title="Commits on Git Desktop">
+</p>
 
 ## Push branch to the repo
 
@@ -68,7 +76,9 @@ git push origin name-of-your-branch
 
 On Git Desktop you should see an option to `Publish Branch` after you commit your latest changes. You can just click this to push your branch.
 
-[image that shows publish branch on Git Desktop?]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/publish-gitdesktop.png" width="80%" title="Publish branch on Git Desktop">
+</p>
 
 ## Make a Pull Request
 
@@ -80,11 +90,11 @@ Alternatively you can go to the `Pull Requests` tab and click `New Pull Request`
 
 Either way you want to make sure that the base branch that your pull request will be merged to is either `frontend` or `backend`.
 
-[image on how to check if frontend or backend?]
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/makepullreq.png" width="80%" title="Make pull request">
+</p>
 
 Now you should see a screen where you can fill out information about your pull request. Follow the instructions in the box to describe what you did, the type of issue you fixed, which issue this pull request closes, etc. 
-
-[image of pull request page here?]
 
 Now you have to assign at least two people to review your pull request. One of these people has to be the project manager. 
 
