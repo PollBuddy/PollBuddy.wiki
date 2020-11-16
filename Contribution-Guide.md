@@ -100,6 +100,10 @@ Now you have to assign at least two people to review your pull request. One of t
 
 Once your are done describing your pull request and assigning people to review it your can click `Create pull request`. 
 
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/fillingoutpullreq.png" width="80%" title="Filling out PR">
+</p>
+
 After making your pull request you can still make edits and commits to this branch. Sometimes reviewers will request changes and you can make those changes and push them without having to make another pull request. Make sure to leave a comment in the pull request that you made changes and committed them so the reviewers know. 
 
 Once the project manager and other team members think that the pull request is good and completed, it will be merged to the repo.
