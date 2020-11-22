@@ -27,7 +27,7 @@ To start working on your issue, make sure that you have [cloned](https://github.
 
 #### Making a branch
 Navigate to the Poll Buddy repository directory on your computer if you are not already there. 
-In GitHub branches allow you to make changes to the repository and test them locally without changing the code that is already in the repo.
+In Git, branches allow you to make changes to the repository and test them locally without changing the code that is already in the repo.
 
 To make a branch type in the terminal:
 ```
