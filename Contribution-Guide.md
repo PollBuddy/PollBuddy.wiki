@@ -29,7 +29,7 @@ To start working on your issue, make sure that you have [cloned](https://github.
 Navigate to the Poll Buddy repository directory on your computer if you are not already there. 
 In Git, branches allow you to make changes to the repository and test them locally without changing the code that is already in the repo.
 
-To make a branch type in the terminal:
+To make a branch, type in the terminal:
 ```
 git checkout -b name-of-your-branch
 ```
