@@ -49,11 +49,23 @@ Then you can name your branch and choose a branch to base this branch off of. He
   <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/naming_branch_on_gitdesktop.png" width="80%" title="Create branch on Git Desktop">
 </p>
 
-#### Start making commits
+#### Start making changes
 
-Now you can start working on your issue in any text editor. After making some changes you can commit the changes to your branch. Make sure to commit as often as you can just in case you lose anything on your computer. 
+Now you can start working on your issue in any text editor. After making some changes you can commit the changes to your branch. Make sure to commit and push often (generally after something significant has happened like completing part of the issue, or if a lot of changes have been made and you don't want to wait too long) just in case anything happens to your computer. 
 
-Notepad is a good starting editor on Windows. Notepad++ is even better. For the most fully featured and capable development experience, we recommend using Jetbrain's cross-platform IDEs. [PHPStorm](https://www.jetbrains.com/phpstorm/) or [WebStorm ](https://www.jetbrains.com/webstorm/) are the most relevant ones for Poll Buddy. Students can get these for [FREE](https://www.jetbrains.com/community/education/#students).
+Notepad is a good starting editor on Windows. Notepad++ is even better. For the most fully featured and capable development experience, we recommend using JetBrain's cross-platform IDEs. [PHPStorm](https://www.jetbrains.com/phpstorm/) or [WebStorm ](https://www.jetbrains.com/webstorm/) are the most relevant ones for Poll Buddy. Students can get these for [FREE](https://www.jetbrains.com/community/education/#students).
+
+Most of Poll Buddy's structure should be pretty easy to understand. Follow the folder layouts and files and look at the comment within for more information. The Wiki is also a great place to learn more about how the app is set up. Feel free to ask any questions though (could be in the issue you're working on, in a group meeting, through an email to help@pollbuddy.app, etc.). 
+
+### Testing your changes
+
+To test your changes, you can run `docker-compose -f docker-compose.dev.yml up --build` to run the app in development mode. This will automatically reload the app whenever you make any changes. It also exposes the database port for connecting directly and working with it. The JetBrains IDEs have this functionality built in, or you can use something like [DataGrip](https://www.jetbrains.com/datagrip/) or the `mongo` CLI. 
+
+If you would like, you can also run in production mode with `docker-compose up --build`, or `docker-compose up -d --build`. The first one will show logs in your terminal, and the second one will run it entirely in the background. 
+
+You can also run `docker-compose -f docker-compose.lint.yml up --build` to check your code against our linting rules. These help ensure code is of high quality and neatly formatted. Errors need to be fixed. Warnings can be ignored but this is frowned upon. Occasionally you may find a rule that is not working correctly or you do not agree with. Please feel free to open an issue discussing this (or comment in the issue you're working on) if you'd like. 
+
+### Committing
 
 If you made a new file and would like to add that to the repo, and you're using the Git command-line tool, in the terminal you would type:
 ```
