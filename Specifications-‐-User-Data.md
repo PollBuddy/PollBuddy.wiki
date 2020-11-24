@@ -5,7 +5,7 @@
 * Case insensitive.
 * Valid characters: `a-z0-9-_` (alphanumeric + underscore + dash).
 * "bad words" check (check username against unapproved words dictionary (TBD)).
-* By default, users are not allowed to change this after registration. If using school registration, this may be automatically set. 
+* By default, users are not allowed to change this after registration. If using school registration, this may be automatically set (and will likely have the school name as a prefix). 
 
 **eMail:**
 * Use regex: `^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$` from [regular-expressions.info](http://www.regular-expressions.info/email.html).
