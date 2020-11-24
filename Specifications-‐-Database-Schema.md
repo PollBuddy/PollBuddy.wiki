@@ -1,55 +1,65 @@
-# Naming scheme
+## Important Note
+Poll Buddy is still very much a work in progress. It is entirely possible that this format is not fully adhered to in the code. Every effort is being made to make the code consistent with the Wiki. This should become a non-issue in time. 
+
+## Naming Scheme
 * `PascalCase` for fields (APPLIES TO JSON TOO)
 * `lowercased_underscoring` for collection names
 
-# Schema Documentation Formatting
-
+## Schema Documentation Formatting
 * collection_name
   * KeyName: Datatype
     * Description of what is stored
 
-# Database Collections and Fields
-
-users
-FirstName: String
-LastName: String
-Username: String
-Email: String
-Password: (hashed and salted) String
-Groups: Array
-GroupIDs
-RCS: Boolean, default false unless RCS account, then:
-omit password, use RCSID as username, and set RCS = true
-groups
-Name: String
-Instructors: Array of InstructorIDs
-Polls: Array
-PollIDs
-Users: Array
-UserIDs
-polls
-Name: String
-Questions: Array (ordered)
-Documents//fields???
-ID (needs to be manually generated) 
-QuestionText: String
-AnswerChoices: Array
-Strings
-Ints
-Booleans
-Etc?
-CorrectAnswers: Array (can be omitted for no grading) 
-Contains subset of AnswerChoices
-poll_answers
-_id 
-PollID: ID
-UserID: ID
-Answers: Array
-Documents
-QuestionID: ID
-Answer: 
-String
-Int
-Boolean
-Etc?
-Correct: Boolean 
+## Database Collections and Fields
+* users
+  * _id: Auto generated MongoDB ID
+  * FirstName: String
+  * LastName: String
+  * UserName: String
+    * This can be set by the user at registration. If using a school to register with, this cannot be set and will be determined by the school. 
+  * Email: String
+  * Password: (hashed and salted) String
+  * Groups: Array
+    * GroupIDs
+  * SchoolAffiliation: String
+    * Should match what the schools list array in the backend has for school name. 
+    * By default, this field is not present. If a user registers with their school, this will be set. If a user later associates their account with a school, this will be set. If a user later disassociates their account with a school, this will be unset. 
+    * This likely has an affect on what the UserName field has. Associating with a school will likely clear the password.
+* groups
+  * _id: Auto generated MongoDB ID
+  * Name: String
+  * Instructors: Array
+    * InstructorIDs
+  * Polls: Array
+    * PollIDs
+  * Users: Array
+    * UserIDs
+* polls
+  * _id: Auto generated MongoDB ID
+  * Name: String
+  * Questions: Array
+    * Documents containing the following information
+    * _id: Auto generated MongoDB ID
+    * Order: Positive Integer (polls start at 1)
+    * QuestionText: String
+    * AnswerChoices: Array
+      * Strings
+      * Ints
+      * Booleans
+      * Etc?
+    * CorrectAnswers: Array (can be omitted for no grading) 
+      * Contains subset of AnswerChoices
+* poll_answers
+  * _id: Auto generated MongoDB ID
+  * PollID: Poll's _id
+  * UserID: User's _id
+  * Answers: Array
+    * Documents
+    * QuestionID: ID
+    * Answer: 
+      * String
+      * Int
+      * Boolean
+      * Etc?
+    * Correct: Boolean 
+      * Can be updated. Poll admin can optionally regrade answers if they have changed. 
