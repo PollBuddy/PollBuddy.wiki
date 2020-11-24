@@ -2,6 +2,22 @@
 
 For new Poll Buddy members, here's how to start making your first contributions:
 
+## Fork the repo if you're not an RCOS Poll Buddy member
+
+For those who are not from RCOS and don't have editing access but still want to work on Poll Buddy, you can start by forking the repo.
+
+To do this, just click `Fork` on the top right corner on the Poll Buddy GitHub page. If there is a window that asks `Where should we fork PollBuddy?` choose your GitHub username. 
+
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/MakingAFork.png" width="80%" title="Fork button">
+</p>
+
+This should create a copy of the Poll Buddy repo in your own GitHub account. It should look like:
+
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/ForkedInYourOwnAccount.png" width="80%" title="fork in own account">
+</p>
+
 ## Clone the repo
 
 You can first follow [these](https://github.com/PollBuddy/PollBuddy/wiki/Installation-(For-Production)-Instructions) instructions on how to clone the Poll Buddy repo and install Docker on your computer.
@@ -107,21 +123,32 @@ On the GitHub repo you can click `Branches` and find your branch and click `Open
 
 Alternatively you can go to the `Pull Requests` tab and click `New Pull Request`. For the `base`, you should put either `frontend` or `backend` depending on what your issue is. For `compare`, you choose the name of your branch that you should have already pushed to the repo. Then click `Create pull request`.
 
+### If you are pushing from a fork
+If you are pushing from a fork make sure that the `base repository` is `PollBuddy/PollBuddy`, The `base` is either `frontend` or `backend`, or occasionally `master` if the others are not applicable. The `head repository` should be `YourUsername/PollBuddy` and `compare` should be the name of the branch you are pushing.
+
+<p align="center">
+  <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/PullReqWithAFork.png" width="80%" title="Pull request from a fork">
+</p>
+
+### If you are not pushing from a fork
 Either way you want to make sure that the base branch that your pull request will be merged to is either `frontend` or `backend`, or occasionally `master` if the others are not applicable.
 
 <p align="center">
   <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/makepullreq.png" width="80%" title="Make pull request">
 </p>
 
+### For everyone
 Now you should see a screen where you can fill out information about your pull request. Follow the instructions in the box to describe what you did, the type of issue you fixed, which issue this pull request closes, etc. Anything in `<!-- ... -->` is a comment that only someone editing the PR can see.
 
 Now you have to assign at least two people to review your pull request. One of these people has to be the project manager (currently @hbh7). 
 
-Once your are done describing your pull request and assigning people to review it, your can click `Create pull request`. 
+Once your are done describing your pull request and assigning people to review it, you can click `Create pull request`. 
 
 <p align="center">
   <img src="https://github.com/PollBuddy/Resources/blob/main/Wiki%20Data/Images/fillingoutpullreq.png" width="80%" title="Filling out PR">
 </p>
+
+If you are making a pull request from a fork, you might see an error that you failed all checks or that merging is blocked. In this case you don't have to worry about them, reviewers and the PM will look over your edits and if everything is fine, it will usually be merged in about a week. You can see [#325](https://github.com/PollBuddy/PollBuddy/pull/325) for a more detailed explanation. 
 
 After making your pull request, you can still make edits and commits to this branch. Sometimes reviewers will request changes and you can make those changes and push them without having to make another pull request. Make sure to leave a comment in the pull request that you made changes and committed them so the reviewers know. It can also be helpful to re-request the reviews.
 
