@@ -24,7 +24,7 @@ Open the command prompt to the downloaded repo folder (hint: open in file explor
 
 Run: `docker-compose up -d --build`.
 
-Note about `-d`: this option starts the Docker containers in the background, meaning that you can do other things on the terminal or even close it and the app will keep running. You can omit this if you want, but you will need to keep that terminal open for the app to remain running. This also shows the application logs in the terminal, which can be useful for development or debugging. 
+Note about `-d`: this option starts the Docker containers in the background, meaning that you can do other things on the terminal or even close it and the app will keep running. You can omit this if you want, but you will need to keep that terminal open for the app to remain running. This also shows the application logs in the terminal, which can be useful for development or debugging. See the [Contribution (Development) Guide](https://github.com/PollBuddy/PollBuddy/wiki/Contribution-(Development)-Guide) for more details. 
 
 ### macOS:
 Likely you'll want to follow the Linux directions, but this is an untested configuration and feedback is requested. Please open a PR or issue with changes if you'd like to see better directions here.
@@ -36,7 +36,7 @@ The Backend is available at [http://localhost:7655/api](http://localhost:7655/ap
 
 The Reporting interface is available at [http://localhost:7655/reporting](http://localhost:7655/reporting).
 
-The Database can be made available at `localhost:27017`. To do this, please use the development mode docker-compose file. Directions are coming shortly (PR in progress). 
+The Database can be made available at `localhost:27017`. To do this, please use the development mode docker-compose file. See the [Contribution (Development) Guide](https://github.com/PollBuddy/PollBuddy/wiki/Contribution-(Development)-Guide) for more details. 
 
 ## Shutting down the app
 If you used `-d` when running the app then run `docker-compose down`.
