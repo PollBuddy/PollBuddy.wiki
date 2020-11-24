@@ -15,7 +15,7 @@ cd PollBuddy
 docker-compose up -d --build
 ```
 
-Note about `-d`: this option starts the Docker containers in the background, meaning that you can do other things on the terminal or even close it and the app will keep running. You can omit this if you want, but you will need to keep that terminal open for the app to remain running. This also shows the application logs in the terminal, which can be useful for development or debugging. 
+Note about `-d`: this option starts the Docker containers in the background, meaning that you can do other things on the terminal or even close it and the app will keep running. You can omit this if you want, but you will need to keep that terminal open for the app to remain running. This also shows the application logs in the terminal, which can be useful for development or debugging. See the [Contribution (Development) Guide](https://github.com/PollBuddy/PollBuddy/wiki/Contribution-(Development)-Guide) for more details. 
 
 ### Windows:
 Clone repo in Github Desktop (or similar) or download the .zip file from the [repo web page](https://github.com/PollBuddy/PollBuddy/tree/master) by clicking the button that says `Code` and selecting the `Download ZIP` option.
