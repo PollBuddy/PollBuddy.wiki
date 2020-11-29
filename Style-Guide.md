@@ -22,3 +22,32 @@ For the logo font we use [Fredoka One](https://fonts.google.com/specimen/Fredoka
 | Light Gray     |                   | #EEEEEE | <img src="https://via.placeholder.com/100/EEEEEE/000000?text=+" title="Light Gray">     |
 | Gray           | Placeholder Text  | #707070 | <img src="https://via.placeholder.com/100/707070/000000?text=+" title="Gray">           |
 
+# Terminology
+
+We use real name first, unofficial and unused name after.
+
+|Term | What it refers to |
+|----------------|-------------------|
+| `People` | Users, Students, someone registered on Poll Buddy |
+| `Groups` | Classes, can contain `Polls` and `People` |
+| `Group Admin` | Instructors, people who can manage a group |
+| `Group Members` | People who are in the group |
+| `Polls` |  Lessons, they comprise of multiple `Questions` |
+| `Poll Viewers` | People who have access to look at the poll, may or may not have answered the `Questions` |
+| `Questions` | Part of `Polls` |
+| `Login` | |
+| `Register` | |
+
+# Design Guide
+
+### Text boxes
+* Label above
+* Placeholder text inside
+* Colors: `Darkest Purple` for background, `White` for text
+
+# Poll Code Formatting
+* a-z0-0
+* 6 characters
+* case insensitive
+* visually use capital letters
+
