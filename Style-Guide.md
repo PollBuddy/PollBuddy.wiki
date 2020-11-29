@@ -3,6 +3,10 @@
 
 (not PollBuddy)
 
+# Logo
+
+The image file of our logo can be found [here](https://github.com/PollBuddy/Resources/tree/main/Branding).
+
 # Fonts
 For text we use [Baloo 2](https://fonts.google.com/specimen/Baloo+2).
 
