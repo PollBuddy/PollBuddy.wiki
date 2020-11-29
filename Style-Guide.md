@@ -1,5 +1,3 @@
-**still a work in progress
-
 # App Name
 **Poll Buddy** 
 
