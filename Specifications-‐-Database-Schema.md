@@ -40,7 +40,9 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
   * Questions: Array
     * Documents containing the following information
     * _id: Auto generated MongoDB ID
-    * Order: Positive Integer (polls start at 1)
+    * QuestionNumber: Positive Integer (polls start at 1)
+    * Visible: Boolean
+      * True if set as a question the student can see/answer, false if not.
     * QuestionText: String
     * AnswerChoices: Array
       * Strings
