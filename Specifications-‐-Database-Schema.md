@@ -57,7 +57,8 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
   * UserID: User's _id
   * Answers: Array
     * Documents
-    * QuestionID: ID
+    * QuestionNumber: Int
+      * Question Number from Poll
     * Answer: 
       * String
       * Int
