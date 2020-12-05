@@ -50,6 +50,6 @@ We use real name first, unofficial and unused name after.
 # Poll Code Formatting
 * a-z0-0
 * 6 characters
-* case insensitive
-* visually use capital letters
+* Case insensitive
+* Visually use capital letters
 
