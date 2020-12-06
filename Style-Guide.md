@@ -3,9 +3,9 @@
 
 (not PollBuddy)
 
-# Logo
+# Branding
 
-The image file of our logo can be found [here](https://github.com/PollBuddy/Resources/tree/main/Branding).
+[Here](https://github.com/PollBuddy/Resources/tree/main/Branding) you can find our branding folder that holds our files for our logo.
 
 # Fonts
 For text we use [Baloo 2](https://fonts.google.com/specimen/Baloo+2).
