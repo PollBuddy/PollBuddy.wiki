@@ -37,8 +37,8 @@ We use real name first, unofficial and unused name after.
 | `Polls` |  Lessons, they comprise of multiple `Questions` |
 | `Poll Viewers` | People who have access to look at the poll, may or may not have answered the `Questions` |
 | `Questions` | Part of `Polls` |
-| `Login` | |
-| `Register` | |
+| `Login` | Logging into a Poll Buddy Account |
+| `Register` | Registering for a Poll Buddy Account |
 
 # Design Guide
 
