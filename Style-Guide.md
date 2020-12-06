@@ -5,7 +5,7 @@
 
 # Branding
 
-[Here](https://github.com/PollBuddy/Resources/tree/main/Branding) you can find our branding folder that holds our files for our logo.
+[Here](https://github.com/PollBuddy/Resources/tree/main/Google%20Drive%20Mirror/Branding%20-%20Style%20Guides%20and%20Logos) you can find our branding folder that holds our files for our logo and fonts.
 
 # Fonts
 For text we use [Baloo 2](https://fonts.google.com/specimen/Baloo+2).
