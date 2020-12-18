@@ -68,3 +68,23 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
       * Etc?
     * Correct: Boolean 
       * Can be updated. Poll admin can optionally regrade answers if they have changed. 
+
+## Indexes
+Indexes have been created on various fields to increase performance for common queries. Unless otherwise noted, these are alphabetically-sorted indexes (sort order = 1). They are listed below:
+
+### Unique Indexes
+* users
+  * Email
+    * Used for ensuring that multiple accounts cannot share the same email. 
+  * UserName
+    * Used for ensuring that multiple accounts cannot share the same user name. 
+
+### Non-Unique Indexes
+* users
+  * SchoolAffiliation
+    * Used for searching all users associated with a particular school. 
+* poll_answers
+  * PollID
+    * Used for searching all poll answers for a specific poll. 
+  * UserID
+    * Used for searching all poll answers for a specific user. 
