@@ -70,7 +70,7 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
       * Can be updated. Poll admin can optionally regrade answers if they have changed. 
 
 ## Indexes
-Indexes have been created on various fields to increase performance for common queries. Unless otherwise noted, these are alphabetically-sorted indexes (sort order = 1). They are listed below:
+Indexes have been created on various fields to increase performance for common queries. Unless otherwise noted, these are alphabetically-sorted indexes (sort order = 1). In the backend, these indexes are "created" on every startup, but the database should silently skip creating them if they already exist. 
 
 ### Unique Indexes
 * users
