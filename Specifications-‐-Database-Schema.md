@@ -21,6 +21,7 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
   * Password: (hashed and salted) String
   * Groups: Array
     * GroupIDs
+    * Note: This is redundant with groups -> Users but will increase performance at the cost of disk space usage, which is a preferable tradeoff for our uses. 
   * SchoolAffiliation: String
     * Should match what the schools list array in the backend has for school name. 
     * By default, this field is not present. If a user registers with their school, this will be set. If a user later associates their account with a school, this will be set. If a user later disassociates their account with a school, this will be unset. 
@@ -34,6 +35,7 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
     * PollIDs
   * Users: Array
     * UserIDs
+    * Note: This is redundant with users -> Groups but will increase performance at the cost of disk space usage, which is a preferable tradeoff for our uses. 
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
