@@ -19,30 +19,30 @@ For the logo font we use [Fredoka One](https://fonts.google.com/specimen/Fredoka
 | Dark Purple    | Main Background   | #4d3658 | <img src="https://via.placeholder.com/100/4d3658/000000?text=+" title="Dark Purple">    |
 | Base Purple    | Logo Background   | #7f6491 | <img src="https://via.placeholder.com/100/7f6491/000000?text=+" title="Base Purple">    |
 | Light Purple   | Logo Text         | #dfcfea | <img src="https://via.placeholder.com/100/dfcfea/000000?text=+" title="Light Purple">   |
-| Gray           | Placeholder Text  | #707070 | <img src="https://via.placeholder.com/100/707070/000000?text=+" title="Gray">           |
 | White          | Most Text         | #FFFFFF | <img src="https://via.placeholder.com/100/FFFFFF/000000?text=+" title="White">          |
 | Light Gray     |                   | #EEEEEE | <img src="https://via.placeholder.com/100/EEEEEE/000000?text=+" title="Light Gray">     |
-| Dark Gray / Near Black |           | #25292A | <img src="https://via.placeholder.com/100/25292A/000000?text=+" title="Dark Gray/Near Black"> |
+| Gray           | Placeholder Text  | #707070 | <img src="https://via.placeholder.com/100/707070/000000?text=+" title="Gray">           |
+| Dark Gray      |                   | #25292A | <img src="https://via.placeholder.com/100/25292A/000000?text=+" title="Dark Gray">      |
 
 # Terminology
 
-We use real name first, unofficial and unused name after.
+'Term" is the official name of the item, whereas "What it refers to" offers alternative ways to describe the Term, but these should not be used in an official capacity. 
 
-|Term | What it refers to |
-|----------------|-------------------|
-| `People` | Users, Students, someone registered on Poll Buddy |
-| `Groups` | Classes, can contain `Polls` and `People` |
-| `Group Admin` | Instructors, people who can manage a group |
-| `Group Members` | People who are in the group |
-| `Polls` |  Lessons, they comprise of multiple `Questions` |
-| `Poll Viewers` | People who have access to look at the poll, may or may not have answered the `Questions` |
-| `Questions` | Part of `Polls` |
-| `Login` | Logging into a Poll Buddy Account |
-| `Register` | Registering for a Poll Buddy Account |
+| Term             | What it refers to                                                                            |
+|------------------|----------------------------------------------------------------------------------------------|
+| `People`         | Users, Students, someone registered on Poll Buddy                                            |
+| `Groups`         | Classes, can contain `Polls` and `People`                                                    |
+| `Group Admin`    | Instructors, people who can manage a group                                                   |
+| `Group Members`  | People who are in the group                                                                  |
+| `Polls`          | Lessons, they comprise of multiple `Questions`                                               |
+| `Poll Viewers`   | People who have access to look at the poll, may or may not have answered the `Questions`     |
+| `Questions`      | Part of `Polls`                                                                              |
+| `Login`          | Logging into a Poll Buddy Account                                                            |
+| `Register`       | Registering for a Poll Buddy Account                                                         |
 
 # Design Guide
 
-### Text boxes
+## Text boxes
 * Label above
 * Placeholder text inside
 * Colors: `Darkest Purple` for background, `White` for text
@@ -52,4 +52,40 @@ We use real name first, unofficial and unused name after.
 * 6 characters
 * Case insensitive
 * Visually use capital letters
+
+# Code and Wiki Documentation
+
+## Code
+
+We use [JSDoc 3](https://jsdoc.app/) for documentation throughout the code. 
+
+Example (taken from backend/routes/users.js): 
+```
+/**
+ * A basic high-level description about what this code section does.
+ * @returns {void} A JSON object with a status code. Ex: { "Result": "OK" }
+ * @name backend/users/
+ * @param {string} path - Express path
+ * @param {callback} middleware - Express middleware
+ */
+router.get("/", function (req, res, next) {
+}
+```
+
+We are not currently using the HTML generation feature, but may explore it in the future. Feel free to open an Issue or PR. Our current focus is simply to have things documented in a standard and simplistic way. 
+
+## Wiki
+
+The Wiki documentation should have the same information as the code, but visually formatted. 
+
+Example: 
+```
+## GET /api/users/
+* A basic high-level description about what this code section does.
+* Returns: {void} A JSON object with a status code. Ex: { "Result": "OK" }
+* Parameters: 
+  * {string} path - Express path
+  * {callback} middleware - Express middleware
+```
+
 
