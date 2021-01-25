@@ -55,6 +55,8 @@ For the logo font we use [Fredoka One](https://fonts.google.com/specimen/Fredoka
 
 # Code and Wiki Documentation
 
+Please note, this is a work-in-progress. There will be issues. Please feel free to open an issue or PR. 
+
 ## Code
 
 We use [JSDoc 3](https://jsdoc.app/) for documentation throughout the code. 
@@ -72,7 +74,7 @@ router.get("/", function (req, res, next) {
 }
 ```
 
-We are not currently using the HTML generation feature, but may explore it in the future. Feel free to open an Issue or PR. Our current focus is simply to have things documented in a standard and simplistic way. 
+We are not currently using the HTML generation feature, but may explore it in the future. Please feel free to open an issue or PR. Our current focus is simply to have things documented in a standard and simplistic way. 
 
 ## Wiki
 
