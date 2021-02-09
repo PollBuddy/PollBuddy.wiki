@@ -5,7 +5,7 @@ Here's how to install and run Poll Buddy on your computer:
 ### Prerequisites
 You will want to install both `Docker` and `Docker-Compose` [by following these instructions](https://docs.docker.com/get-docker/) for your operating system. Additionally, on Linux you may want to follow [these](https://docs.docker.com/engine/install/linux-postinstall/) steps if you don't want to use `sudo` every time you run a Docker command (recommended).
 
-Before running the app, you also will want to duplicate (copy and paste) the `.env.example` files in `PollBuddy-Server/frontend` and `PollBuddy-Server/backend`. Name the duplicate files `.env`. (It is important to duplicate and rename them instead of *just* renaming these files so Git doesn't consider the files removed). If you need to make changes to these files to suit your environment, you can do that now, but for most people the defaults are likely sufficient.
+Important Note: Before running the app (before the `docker-compose up`, after the `git clone`), you also will want to duplicate (copy and paste) the `.env.example` files in `PollBuddy-Server/frontend` and `PollBuddy-Server/backend`. Name the duplicate files `.env`. (It is important to duplicate and rename them instead of *just* renaming these files so Git doesn't consider the files removed). If you need to make changes to these files to suit your environment, you can do that now, but for most people the defaults are likely sufficient. If you create a `.env` file, the app will fail to start. 
 
 ### Linux:
 To run in a terminal:
