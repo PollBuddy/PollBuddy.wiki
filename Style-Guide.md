@@ -59,7 +59,7 @@ Please note, this is a work-in-progress. There will be issues. Please feel free 
 
 ## Code
 
-We use [JSDoc 3](https://jsdoc.app/) for documentation throughout the code. 
+We use [JSDoc 3](https://jsdoc.app/) for documentation throughout the code. It should hopefully be pretty self-explanatory. The main things we care about are just a brief description, what the endpoint returns, the name (for the spec more than anything), and what parameters it takes in.
 
 Example (taken from backend/routes/users.js): 
 ```
@@ -78,12 +78,13 @@ We are not currently using the HTML generation feature, but may explore it in th
 
 ## Wiki
 
-The Wiki documentation should have the same information as the code, but visually formatted. 
+The Wiki documentation should have the same information as the code, but visually formatted. This would be a good spot to explain further how/why things are what they are, or other details that may not fit well in the code. 
 
 Example: 
 ```
 ## GET /api/users/
 * A basic high-level description about what this code section does.
+* Other notes, etc.
 * Returns: {void} A JSON object with a status code. Ex: { "Result": "OK" }
 * Parameters: 
   * {string} path - Express path
