@@ -14,10 +14,19 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
 * users
   * _id: Auto generated MongoDB ID
   * FirstName: String
+  * FirstNameLocked: Boolean
+    * Determines whether or not the user can change their first name
   * LastName: String
+  * LastNameLocked: Boolean
+    * Determines whether or not the user can change their last name
   * UserName: String
-    * This can be set by the user at registration. If using a school to register with, this cannot be set and will be determined by the school. 
+    * This can be set by the user only at registration. If using a school to register with, this cannot be set and will be determined by the school. 
+  * UserNameLocked: Boolean
+    * Determines whether or not the user can change their username
   * Email: String
+    * If using a school to register with, this cannot be set and will be determined by the school. 
+  * EmailLocked: Boolean
+    * Determines whether or not the user can change their email
   * Password: (hashed and salted) String
   * Groups: Array
     * GroupIDs
