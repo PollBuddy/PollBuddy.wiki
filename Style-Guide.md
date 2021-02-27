@@ -65,12 +65,15 @@ Example (taken from backend/routes/users.js):
 ```
 /**
  * A basic high-level description about what this code section does.
- * @returns {void} A JSON object with a status code. Ex: { "Result": "OK" }
- * @name backend/users/
+ * @urlparams {void} Data that the endpoint expects to receive (GET params, POST params, etc.)
+ * @returns {void} A JSON object with a status code. Ex: { "Result": "OK" }. Please explain all possibilities. 
+ * @name backend/users/whatever-the-route-is + "_GET" or "_POST" depending on the type.
  * @param {string} path - Express path
- * @param {callback} middleware - Express middleware
+ * @param {middleware} middleware - Optional, could be something like rpi.bounce2 or other Express middleware functions
+ * @param {callback} callback- function handler for endpoint
  */
 router.get("/", function (req, res, next) {
+  ...
 }
 ```
 
@@ -78,17 +81,18 @@ We are not currently using the HTML generation feature, but may explore it in th
 
 ## Wiki
 
-The Wiki documentation should have the same information as the code, but visually formatted. This would be a good spot to explain further how/why things are what they are, or other details that may not fit well in the code. 
+The Wiki documentation should have the same information as the code, but visually formatted and expanded upon. This would be a good spot to explain further how/why things are what they are, or other details that may not fit well in the code. 
 
 Example: 
 ```
-## GET /api/users/
-* A basic high-level description about what this code section does.
-* Other notes, etc.
-* Returns: {void} A JSON object with a status code. Ex: { "Result": "OK" }
+## GET /api/users/whatever-the-route-is
+* A high-level description about what this code section does, plus additional relevant details. This can be long.
+* URL Parameters: Data that the endpoint expects to receive (GET params, POST params, etc.)
+* Returns: A JSON object with a status code. Ex: { "Result": "OK" } Please explain all possibilities. 
 * Parameters: 
   * {string} path - Express path
-  * {callback} middleware - Express middleware
+  * {middleware} middleware - Optional, could be something like rpi.bounce2 or other Express middleware functions
+  * {callback} callback - function handler for endpoint
 ```
 
 
