@@ -14,6 +14,7 @@ All API endpoints should follow this general format for returning data. The exac
 While `result` should be always present regardless of the status code, `error` and `data` are optional depending on the endpoints.
 
 ## Helper Function(s)
+### createResponse(data, error)
 To make complying with the above specification simpel and consistent, there exists a helper function `createResponse()` under `modules/utils.js` that handles the formatting. Sample usage below:
 1. To return a success response
 ```js
