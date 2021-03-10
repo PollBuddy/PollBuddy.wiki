@@ -81,7 +81,7 @@ We are not currently using the HTML generation feature, but may explore it in th
 
 ## Wiki
 
-The Wiki documentation should have the same information as the code, but visually formatted and expanded upon. This would be a good spot to explain further how/why things are what they are, or other details that may not fit well in the code. 
+The Wiki documentation should have the same information as the code, but visually formatted and expanded upon. This would be a good spot to explain further how/why things are what they are, or other details that may not fit well in the code. Please feel free to add on examples/usages to the end as well. 
 
 Example: 
 ```
