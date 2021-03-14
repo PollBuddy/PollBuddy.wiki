@@ -11,9 +11,8 @@
 
 
 **eMail:**
-* Use regex: `^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$` from [regular-expressions.info](http://www.regular-expressions.info/email.html).
+* Use [joi](https://www.npmjs.com/package/joi): `email: Joi.string().email({minDomainSegments: 2}).max(320).required()`
 * Important notes: Pre-process the email to be all lowercase, store in database in all lowercase, check for matches [case insensitively](https://stackoverflow.com/questions/9807909/are-email-addresses-case-sensitive).
-* This regex should match nearly every valid email address in use. It's not impossible that some will fail to validate but in that case, someone can open a support request. 
 * By default, users are allowed to change this after registration. If using school registration, this may be automatically set and/or locked for editing. 
 
 **Password:** 
