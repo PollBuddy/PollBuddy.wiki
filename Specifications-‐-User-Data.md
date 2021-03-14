@@ -3,7 +3,7 @@
 **Username:** 
 * Minimum 3 characters, maximum 32 characters.
 * Case insensitive.
-* Valid characters: `a-z0-9-_` (alphanumeric + underscore + dash).
+* Valid characters: `a-z0-9-._` (alphanumeric + underscore + dash).
 * "bad words" check (check username against unapproved words dictionary (TBD)).
 * By default, users are not allowed to change this after registration. If using school registration, this may be automatically set (and will likely have the school name as a prefix). 
 
