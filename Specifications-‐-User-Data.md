@@ -5,7 +5,10 @@
 * Case insensitive.
 * Valid characters: `a-z0-9-._` (alphanumeric + underscore + dash).
 * "bad words" check (check username against unapproved words dictionary (TBD)).
-* By default, users are not allowed to change this after registration. If using school registration, this may be automatically set (and will likely have the school name as a prefix). 
+* By default, users are not allowed to change this after registration. If using school registration, this may be automatically set (and will have the school name as a prefix). 
+  * To facilitate this, school account usernames will be formatted as such: `__<school name>_<username from school login system>`. Example: `__RPI_sisman`.
+  * As a side effect, usernames starting with `__` (2 underscore characters) will be disallowed to sign up with using the Poll Buddy login system. This is designed to prevent name conflicts across the various authentication systems. 
+
 
 **eMail:**
 * Use regex: `^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$` from [regular-expressions.info](http://www.regular-expressions.info/email.html).
