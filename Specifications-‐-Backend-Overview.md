@@ -7,7 +7,7 @@ All API endpoints should follow this general format for returning data. The exac
 ```json
 { 
   "result": "success/failure", 
-  "error": "Only present if result: failure. Reasonable error message with what went wrong like 'User not authorized to perform this action', 'Group does not exist', etc.",
+  "error": "Only present if result: failure. Reasonable error message with what went wrong like 'User not authorized to perform this action', 'Group does not exist', etc. Please end sentences with a period for consistency.",
   "data": { "data keys": "data values", ... } 
 }
 ```
