@@ -38,8 +38,19 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
 * groups
   * _id: Auto generated MongoDB ID
   * Name: String
-  * Instructors: Array
-    * InstructorIDs
+  * Description: String
+  * Invites: Array
+    * Documents containing the following values: 
+    * Code: String
+      * 0-128 Characters, alphanumeric, user defined or auto-generated (poll admin selectable)
+    * ValidFrom: Date
+      * Optional, specifies when the code starts being valid to use to join 
+    * ValidTo: Date
+      * Optional, specifies when the code is no longer valid to use to join
+    * ValidUsers: Array
+      * Optional, user IDs that are allowed to use this code to join
+  * Admins: Array
+    * Admin User IDs
   * Polls: Array
     * PollIDs
   * Users: Array
@@ -57,9 +68,7 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
     * QuestionText: String
     * AnswerChoices: Array
       * Strings
-      * Ints
-      * Booleans
-      * Etc?
+      * NULL can be used to indicate the answer choice is open ended. This may change in the future. 
     * CorrectAnswers: Array (can be omitted for no grading) 
       * Contains subset of AnswerChoices
 * poll_answers
@@ -72,9 +81,6 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
       * Question Number from Poll
     * Answer: 
       * String
-      * Int
-      * Boolean
-      * Etc?
     * Correct: Boolean 
       * Can be updated. Poll admin can optionally regrade answers if they have changed. 
 
