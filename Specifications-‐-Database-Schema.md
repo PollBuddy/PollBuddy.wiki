@@ -71,6 +71,7 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
       * NULL can be used to indicate the answer choice is open ended. This may change in the future. 
     * CorrectAnswers: Array (can be omitted for no grading) 
       * Contains subset of AnswerChoices
+      * NULL indicates no-grading. This May change in the future.
 * poll_answers
   * _id: Auto generated MongoDB ID
   * PollID: Poll's _id
