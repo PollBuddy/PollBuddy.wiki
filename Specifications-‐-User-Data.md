@@ -3,7 +3,7 @@
 **Username:** 
 * Minimum 3 characters, maximum 32 characters.
 * Case insensitive, but store with case preserved. Convert both to lowercase for comparing. 
-* Valid characters: `a-z0-9-._` (alphanumeric + underscore + dash).
+* Valid characters: `a-z0-9-._` (alphanumeric, underscore, dash, period).
 * "bad words" check (check username against unapproved words dictionary (TBD)).
 * By default, users are not allowed to change this after registration. If using school registration, this may be automatically set (and will have the school name as a prefix). 
   * To facilitate this, school account usernames will be formatted as such: `__<school name>_<username from school login system>`. Example: `__RPI_sisman`.
