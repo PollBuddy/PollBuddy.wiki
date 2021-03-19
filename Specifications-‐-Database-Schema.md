@@ -59,6 +59,9 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
+  * Admins: Array
+    * Admin User IDs
+    * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins. 
   * Questions: Array
     * Documents containing the following information
     * _id: Auto generated MongoDB ID
