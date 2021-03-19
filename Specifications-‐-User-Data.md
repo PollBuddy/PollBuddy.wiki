@@ -2,7 +2,7 @@
 
 **Username:** 
 * Minimum 3 characters, maximum 32 characters.
-* Case insensitive.
+* Case insensitive, but store with case preserved. Convert both to lowercase for comparing. 
 * Valid characters: `a-z0-9-._` (alphanumeric + underscore + dash).
 * "bad words" check (check username against unapproved words dictionary (TBD)).
 * By default, users are not allowed to change this after registration. If using school registration, this may be automatically set (and will have the school name as a prefix). 
@@ -12,12 +12,12 @@
 
 **eMail:**
 * Use [joi](https://www.npmjs.com/package/joi): `email: Joi.string().email({minDomainSegments: 2}).max(320).required()`
-* Important notes: Pre-process the email to be all lowercase, store in database in all lowercase, check for matches [case insensitively](https://stackoverflow.com/questions/9807909/are-email-addresses-case-sensitive).
+* [Case insensitivel](https://stackoverflow.com/questions/9807909/are-email-addresses-case-sensitive), but store with case preserved. Convert both to lowercase for comparing.
 * By default, users are allowed to change this after registration. If using school registration, this may be automatically set and/or locked for editing. 
 
 **Password:** 
 * Minimum 10 characters, maximum 256 characters.
-* Must match exactly (for foreign characters where letter case may not be relevant but a similar concept applies).
+* Must match exactly.
 * Any unicode character *should* be valid, but handling should ensure that bad input returns an error and not a crash (think things like non-breaking space character, very weird non-standard languages, etc.).
 * Disallow more than 4 of the same characters in a row.
 * Ideally, also include a check for dictionary words and commonly used and/or breached passwords, but that is low priority. (TBD)
