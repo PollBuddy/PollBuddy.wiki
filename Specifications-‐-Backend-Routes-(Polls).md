@@ -24,3 +24,17 @@ each object within the array should follow this format. Send an empty array to r
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
 #### Response data:
 Empty
+
+### GET /
+Get all polls data.
+#### Request body:
+Empty
+#### Response data:
+Empty
+
+### GET /:id
+Get poll data with a specified id.
+#### Request body:
+Empty
+#### Response data:
+Empty
