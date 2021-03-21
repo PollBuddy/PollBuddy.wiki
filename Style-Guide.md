@@ -65,12 +65,13 @@ Example (taken from backend/routes/users.js):
 ```
 /**
  * A basic high-level description about what this code section does.
- * @urlparams {void} Data that the endpoint expects to receive (GET params, POST params, etc.)
- * @returns {void} A JSON object with a status code. Ex: { "Result": "OK" }. Please explain all possibilities. 
+ * @getdata {void} Data that the endpoint expects to receive as part of the url. Ex: `/api/endpoint?var1=test1&var2=test2`
+ * @postdata {void} Data that the endpoint expects to receive in the body of the request. Ex: `var1=test`
+ * @returns {void} Generally a JSON object with a status code. Ex: Status 200: { "result": "success", "data": "This works" }. Please explain all possibilities. 
  * @name backend/users/whatever-the-route-is + "_GET" or "_POST" depending on the type.
- * @param {string} path - Express path
- * @param {middleware} middleware - Optional, could be something like rpi.bounce2 or other Express middleware functions
- * @param {callback} callback- function handler for endpoint
+ * @param {string} path - Express path (generally just say exactly that)
+ * @param {middleware} middleware - Optional, could be something like rpi.bounce or other Express middleware functions
+ * @param {callback} callback- function handler for endpoint (generally just say exactly that)
  */
 router.get("/", function (req, res, next) {
   ...
@@ -86,13 +87,14 @@ The Wiki documentation should have the same information as the code, but visuall
 Example: 
 ```
 ## GET /api/users/whatever-the-route-is
-* A high-level description about what this code section does, plus additional relevant details. This can be long.
-* URL Parameters: Data that the endpoint expects to receive (GET params, POST params, etc.)
-* Returns: A JSON object with a status code. Ex: { "Result": "OK" } Please explain all possibilities. 
+* A high-level description about what this code section does, plus additional relevant details. This can (ideally) be long to cover all relevant information.
+* GET Parameters: Data that the endpoint expects to receive as part of the url. Ex: `/api/endpoint?var1=test1&var2=test2`
+* POST Data: Data that the endpoint expects to receive in the body of the request. Ex: `var1=test`
+* Returns: A JSON object with a status code. Ex: Status 200: { "result": "success", "data": "This works" }. Please explain all possibilities. 
 * Parameters: 
-  * {string} path - Express path
-  * {middleware} middleware - Optional, could be something like rpi.bounce2 or other Express middleware functions
-  * {callback} callback - function handler for endpoint
+  * {string} path - Express path (generally just say exactly that)
+  * {middleware} middleware - Optional, could be something like rpi.bounce or other Express middleware functions
+  * {callback} callback - function handler for endpoint (generally just say exactly that)
 ```
 
 
