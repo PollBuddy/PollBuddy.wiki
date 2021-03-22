@@ -18,7 +18,7 @@ each object within the array should follow this format. Send an empty array to r
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
-| QuestionText | Content of the question. | String |  |
+| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
 | AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
 | CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
@@ -28,13 +28,13 @@ Empty
 ### GET /
 Get all polls data.
 #### Request body:
-Empty
+*Empty*
 #### Response data:
-Empty
+*Empty*
 
 ### GET /:id
 Get poll data with a specified id.
 #### Request body:
-Empty
+*Empty*
 #### Response data:
-Empty
+*Empty*
