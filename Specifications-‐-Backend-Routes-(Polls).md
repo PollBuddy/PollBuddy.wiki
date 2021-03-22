@@ -1,9 +1,11 @@
 ## Overview
 The base url for this route is `/api/polls`.
 - POST
-  - [POST /new](#post-/new)
+  - [POST /new](#post-new)
+  - [POST /:id/edit](#post-id-edit)
 - GET
-  - [GET /](#get-/)
+  - [GET /](#get-)
+  - [GET /:id](#get-id)
 
 ### POST /new
 Create a new poll with a specific name.
