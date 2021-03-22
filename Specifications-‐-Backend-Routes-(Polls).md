@@ -1,4 +1,9 @@
+## Overview
 The base url for this route is `/api/polls`.
+- POST
+  - [POST /new](#post-/new)
+- GET
+  - [GET /](#get-/)
 
 ### POST /new
 Create a new poll with a specific name.
@@ -14,7 +19,7 @@ Create a new poll with a specific name.
 ### POST /:id/edit
 Modify (add, delete, edit) questions questions of a poll with a specific id. This essentially overwrites the existing content.
 #### Request body (Array of Object):
-each object within the array should follow this format. Send an empty array to remove all questions.
+Each object within the array should follow this format. Send an empty array to remove all questions.
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
@@ -23,18 +28,45 @@ each object within the array should follow this format. Send an empty array to r
 | CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
 #### Response data:
-Empty
+*Empty*
 
 ### GET /
 Get all polls data.
 #### Request body:
 *Empty*
-#### Response data:
-*Empty*
+#### Response data (Array of Object):
+Each Object within the array as the following format.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| _id | Object ID of the poll. | String |  |
+| Name | Name of poll | String |  |
+| Questions | Array of Questions (see below) | Array | May be an empty array. |
+
+Format of Questions.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
+| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
+| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
+| CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
+| Visible | whether students will be able to see the graded result or not. | Boolean |  |
 
 ### GET /:id
-Get poll data with a specified id.
+Get data of a single poll with the specified id.
 #### Request body:
 *Empty*
-#### Response data:
-*Empty*
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| _id | Object ID of the poll. | String |  |
+| Name | Name of poll | String |  |
+| Questions | Array of Questions (see below) | Array | May be an empty array. |
+
+Format of Questions.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
+| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
+| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
+| CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
+| Visible | whether students will be able to see the graded result or not. | Boolean |  |
