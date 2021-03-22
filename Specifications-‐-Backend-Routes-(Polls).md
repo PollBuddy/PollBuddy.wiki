@@ -2,7 +2,7 @@
 The base url for this route is `/api/polls`.
 - POST
   - [POST /new](#post-new)
-  - [POST /:id/edit](#post-id-edit)
+  - [POST /:id/edit](#post-idedit)
 - GET
   - [GET /](#get-)
   - [GET /:id](#get-id)
