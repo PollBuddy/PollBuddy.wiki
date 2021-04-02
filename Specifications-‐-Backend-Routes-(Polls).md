@@ -19,7 +19,10 @@ Create a new poll with a specific name.
 | ID | Object ID of the new poll. | String |  |
 
 ### POST /:id/edit
-Modify (add, delete, edit) questions questions of a poll with a specific id. This essentially overwrites the existing content.
+Modify (add, delete, edit) questions questions of a poll with a specific id. This essentially overwrites the existing content. 
+
+Ideally for a user to edit a poll, the frontend should first call `GET /api/polls/:id` to get the questions of that poll and render it to the user. The user can then modify (add, delete, edit) questions locally in the frontend. Finally, to save the changes, call this endpoint with the modified data. To delete every questions of the poll, call this endpoint with a empty array `[]`.
+
 #### Request body (Array of Object):
 Each object within the array should follow this format. Send an empty array to remove all questions.
 | Property | Description | Type | Notes |
