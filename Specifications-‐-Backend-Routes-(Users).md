@@ -1,46 +1,203 @@
 ## Note
 Significantly more information to come
 
+## Table of contents
+
+1. [Login/Registration Process](#loginregistration-process)
+2. [/api/users](#apiusers)
+3. [/api/users/login](#apiuserslogin)
+4. [/api/users/login/rpi](#apiusersloginrpi)
+5. [/api/users/register](#apiusersregister)
+6. [/api/users/register/rpi](#apiusersregisterrpi)
+7. [/api/users/logout](#apiuserslogout)
+
+## Login/Registration Process
+The login and registration system is a bit complex out of necessity to handle the different ways of logging in and registering. This guide hopes to break that down into something more understandable.
+
+There are two ways to have an account with Poll Buddy, by registering through your school, or through registering directly with Poll Buddy. Either method creates an equivalent account, but the school accounts have an extra attribute describing the school, and may have limitations on what details like your email or username are. In the future, we would like to make the school connection reversible, as well as able to be linked after registration, but this functionality is not currently available.
+
+**If you want to register with Poll Buddy**, the process involves visiting `/register/pollbuddy/` in the frontend, filling in the requested information, and then clicking submit. This will cause JavaScript in the frontend to submit a request to the backend at POST `/api/users/register` with that information, and get back errors or a confirmation of success. Then, the frontend can store that information and finish the logging in process by redirecting to the groups page.
+
+**If you want to register with a school**, the process involves visiting `/register/school/` in the frontend, selecting a supported school from the dropdown menu, and then clicking submit. This will cause the frontend to redirect you to the backend at GET `/api/users/register/<school shortcode>`, which will redirect you to your select school's login page. After logging in with your school, you will get redirected back to GET `api/users/register/<school shortcode>`, where the backend will process the data from the school, configure some parameters, and redirect you to `/register/school/step2`. This page will get several variables in the URL, such as a predefined username/email as applicable, which will be auto-populated on the page. After filling in the remaining information and clicking submit, JavaScript in the frontend will send this to POST `api/users/register/<school shortcode>` for validation. A series of errors or success data will be sent back, which the frontend will either display, or store and use to finish the login process by redirecting to the groups page.
+
+**If you want to log in with Poll Buddy**, the process involves visiting `/login/pollbuddy/` in the frontend, filling in the requested information, and then clicking submit. This will cause JavaScript in the frontend to submit a request to the backend at POST `/api/users/login` with that information, and get back errors or a confirmation of success. Then, the frontend can store that information and finish the logging in process by redirecting to the groups page.
+
+**If you want to log in with a school**, the process involves visiting `/login/school/` in the frontend, selecting a supported school from the dropdown menu, and then clicking submit. This will cause the frontend to redirect you to the backend at GET `/api/users/login/<school shortcode>`, which will redirect you to your select school's login page. After logging in with your school, you will get redirected back to GET `api/users/login/<school shortcode>`, where the backend will process the data from the school, configure some parameters, and redirect you to `/login/school/step2`. This page will get several variables in the URL, including your first/last name and username if successful, or an error message if not, which will be auto-populated on the page. This frontend page will handle displaying the error, or storing and using the data to finish the login process by redirecting to the groups page.
+
+
+## /api/users/
+### GET
+* This route is not used. It is simply there to have some response to /api/users/
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * Status 200: `{ "result": "success", "data": "User Routes" }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
+### POST
+* This route is not used. It is simply there to have some response to /api/users/
+* GET Parameters: None
+* POST Data: None
+* Returns:
+    * Status 200: `{ "result": "success", "data": "User Routes" }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
 
 ## /api/users/login
 ### GET
-TBD
+* This route is not used. It is simply there to have some response to /api/users/login when using GET.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * Status 501: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
 
 ### POST
-TBD
-
+* This route is called by frontend internal JS as part of the login with Poll Buddy process. It validates the login information, then sets up some session details and sends the frontend the relevant data.
+* GET Parameters: None
+* POST Data:
+  * userNameEmail: string
+    * Can be either the user's username or email address. The backend will figure out which it is.
+  * password: string
+* Returns:
+  * On success:
+    * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`
+  * On failure:
+    * Status 401: `{ "result": "failure", "error": "Invalid credentials." }`
+    * Status 406: `{ "result": "failure", "error": "This account is associated with a school." }`
+    * Status 500: `{ "result": "failure", "error": "An error occurred while validating login details." }`
+    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
 
 ## /api/users/login/rpi
 ### GET
-TBD
+* This route is hit by the user's browser as part of the login with RPI process. It bounces the user to the CAS login portal, then that returns here and we set up some session details and send the frontend the relevant data.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * On success:
+    * A browser redirect to `/login/school/step2` with GET parameters resembling our typical backend returned data format. See format below.
+    * `/login/school/step2?result=success&data={"firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>"}`
+  * On failure:
+    * A browser redirect to `/login/school/step2` with GET parameters resembling our typical error messages. Possible return values include:
+    * `/login/school/step2?result=failure&error=An error occurred while communicating with the database.`
+    * `/login/school/step2?result=failure&error=User is not registered.`
+    * `/login/school/step2?result=failure&error=User has not logged in with RPI.`
+* Parameters:
+    * {string} path - Express path
+    * {middleware} middleware - Express middleware to redirect the user to CAS
+    * {callback} callback - function handler for data received after CAS redirection
 
 ### POST
-TBD
+* This route is not used. It is simply there to have some response to /api/users/login/rpi when using POST.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * Status 501: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
 
 
 ## /api/users/register
 ### GET
-TBD
+* This route is not used. It is simply there to have some response to /api/users/register when using GET.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+    * Status 501: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
 
 ### POST
-TBD
+* This route called by frontend internal JS as part of the registration with Poll Buddy process. Here, we set up some session details, validate data we were sent, save it in the database if success, and send errors if there's any problems.
+* GET Parameters: None
+* POST Data:
+  * firstName: string
+  * lastName: string
+  * userName: string
+  * email: string
+  * password: string
+* Returns:
+  * On success:
+    * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`
+  * On failure:
+    * Status 400: `{ "result": "failure", "error": "This username is already in use." }`
+    * Status 400: `{ "result": "failure", "error": "This email is already in use." }`
+    * Status 400: `{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`
+    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for data received
 
 
 ## /api/users/register/rpi
 ### GET
-```
-{ 
-  "Result": "Success/Failure", 
-  "Error": "Only present if Result: Failure. Reasonable error message with what went wrong like 'User not authorized to perform this action', 'Group does not exist', etc."
-  "Data": { "data keys": "data values", ... } 
-}
-```
+* This route is hit by the user's browser as part of the registration with RPI process. It bounces the user to the CAS login portal, then that returns here and we set up some session details, then bounce them to /register/school/step2 with some additional data requests to finalize the registration process.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * On success:
+    * A browser redirect to `/register/school/step2?result=success&userName=<username>&email=<email>&school=rpi`
+  * On failure:
+    * A browser redirect to `/register/school/step2?result=failure&error=User has not logged in with RPI.`
+* Parameters:
+    * {string} path - Express path
+    * {middleware} middleware - Express middleware to redirect the user to CAS
+    * {callback} callback - function handler for data received after CAS redirection
 
 ### POST
-```
-{ 
-  "Result": "Success/Failure", 
-  "Error": "Only present if Result: Failure. Reasonable error message with what went wrong like 'User not authorized to perform this action', 'Group does not exist', etc."
-  "Data": { "data keys": "data values", ... } 
-}
-```
+* This route is called by frontend internal JS as part of the register with RPI process. At this point, the user is at /register/school/step2 in the frontend, and are now submitting registration data here for processing. We validate and save it in the database if success, and send errors if there's any problems.
+* GET Parameters: None
+* POST Data:
+  * firstName: string
+  * lastName: string
+  * userName: string (optional, ignored)
+  * email: string (optional, ignored)
+  * Note: The optional ones are just here for consistency. Other school login systems may require those. The page in the frontend has fields that get auto-populated with this information for the user to see, but we do not want it to be overwritable, so that is why the field exists but is ignored. The backend stores an internal copy in the session that is used instead.
+* Returns:
+  * On success:
+    * Status 200: `{ "result": "success", "data": {"firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`
+  * On failure:
+    * Status 400: `{ "result": "failure", "error": "This username is already in use." }`
+    * Status 400: `{ "result": "failure", "error": "This email is already in use." }`
+    * Status 400: `{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`
+    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
+    * Status 500: `{ "result": "failure", "error": "Prerequisite data is not available." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for data received
+
+
+## /api/users/logout
+### GET
+* This route is called by frontend internal JS as part of the logout process. It essentially just deletes the session's userData fields. The frontend should then clear out its own cache of those values, but this is not essential for the security of the logout process, it would just give a weird and bad user experience.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * Status 200: `{ "result": "success", "data": "User was logged out successfully." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
+### POST
+* This route is not used. It is simply there to have some response to /api/users/logout when using POST.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * Status 501: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
+
+
