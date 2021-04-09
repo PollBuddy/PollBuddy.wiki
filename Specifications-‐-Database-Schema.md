@@ -59,6 +59,8 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
+  * AllowAnonymous: Boolean
+    * Set to `true` if anonymous viewing and submission is allowed. Set to `false` to require users to be logged in to interact with this poll. Any group poll will set this to `false`. 
   * Admins: Array
     * Admin User IDs
     * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins. 
