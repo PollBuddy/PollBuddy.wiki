@@ -86,10 +86,9 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
   * UserID: User's _id
   * Answers: Array
     * Documents
-    * QuestionNumber: Int
-      * Question Number from Poll
-    * Answer: 
-      * String
+    * QuestionID: String
+      * Question object's _id from Poll
+    * Answer: String
     * Correct: Boolean 
       * Can be updated. Poll admin can optionally regrade answers if they have changed. 
 
