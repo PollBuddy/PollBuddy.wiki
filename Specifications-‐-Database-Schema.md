@@ -84,6 +84,7 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
   * _id: Auto generated MongoDB ID
   * PollID: Poll's _id
   * UserID: User's _id
+    * Optional, only used if the user is logged in.
   * Answers: Array
     * Documents
     * QuestionID: String
