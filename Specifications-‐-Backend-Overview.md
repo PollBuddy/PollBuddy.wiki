@@ -2,8 +2,8 @@
 Significantly more information to come
 
 ## Overview
-- [Endpoint Return Data Format](endpoint-return-data-format)
-- [Helper Function(s)](helper-functions)
+- [Endpoint Return Data Format](#endpoint-return-data-format)
+- [Helper Function(s)](#helper-functions)
 
 
 ## Endpoint Return Data Format
