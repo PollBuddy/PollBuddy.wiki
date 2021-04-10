@@ -4,6 +4,7 @@ Significantly more information to come
 ## Overview
 - [Endpoint Return Data Format](#endpoint-return-data-format)
 - [Helper Function(s)](#helper-functions)
+- [Middleware(s)](#middlewares)
 
 
 ## Endpoint Return Data Format
@@ -48,3 +49,19 @@ router.get('/api/test', (req, res) => {
   }
 })
 ```
+
+## Middleware(s)
+### checkPollPublic()
+Middleware to enforce login if the poll is not public (will return status `403` if an anonymous user attempts to call a non-public poll). A side effect of the middleware is that it will validate and attach the valid poll ID on `req.parsedID`. For this middle ware to work properly a poll ID must exists on `req.params.id`. Sample usage below:
+```js
+// object de-structuring, only import relevant modules 
+const {checkPollPublic} = require("../modules/utils");
+// ...
+router.post('/api/:id', checkPollPublic, (req, res) => {  // "id" here represents poll's ID
+  // this route will only be reached if the poll is public or the poll is public and the user is logged in.
+  // anonymous call with a private poll ID will be blocked by the middleware.
+})
+```
+
+
+
