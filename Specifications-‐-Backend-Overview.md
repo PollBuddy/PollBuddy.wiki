@@ -31,3 +31,16 @@ const {createResponse} = require("../modules/utils");
 // ...
 return res.status(200).send(createResponse(null, error))  // failure response must have field `error`
 ```
+
+### isLoggedIn(req)
+Returns `true` if logged in and `false` if not. Sample usage below:
+```js
+// object de-structuring, only import relevant modules 
+const {isLoggedIn} = require("../modules/utils");
+// ...
+router.get('/api/test', (req, res) => {
+  if (isLoggedIn(req)) {
+    // some code...
+  }
+})
+```
