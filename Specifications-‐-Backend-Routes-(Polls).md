@@ -3,6 +3,7 @@ The base url for this route is `/api/polls`.
 - POST
   - [POST /new](#post-new)
   - [POST /:id/edit](#post-idedit)
+  - [POST /:id/submit](#post-idsubmit)
 - GET
   - [GET /](#get-)
   - [GET /:id](#get-id)
@@ -34,6 +35,24 @@ Each object within the array should follow this format. Send an empty array to r
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
 #### Response data:
 *Empty*
+
+### POST /:id/submit
+Submit/re-submit answer to the poll with the given `id`. Depending on the `Public` attribute of the poll it might requires sign-in. Resubmission for logged-in user will overwrite it's previous record. Anonymous resubmit will result in a new record.
+#### Request body (Array of Object):
+Each object within the array should follow this format.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| QuestionID | ID of the question. | String |  |
+| Answer | Answer to the question. | String | Can be `null` or empty string. |
+#### Response data:
+*Empty*
+#### Possible Errors:
+| Status | Description |
+| -------- | ----------- |
+| 400 | Invalid ID. |
+| 403 | Sign-In required. |
+| 500 | An error occurred while reading the database. |
+| 500 | An error occurred while writing to the database. |
 
 ### GET /
 Get all polls data.
