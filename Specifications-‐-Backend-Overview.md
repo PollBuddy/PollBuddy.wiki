@@ -63,5 +63,12 @@ router.post('/api/:id', checkPollPublic, (req, res) => {  // "id" here represent
 })
 ```
 
+## Other Notes
+### Poll and Group Codes
+* Polls and groups can both have an array of shortcodes to link to them. See the database schema for the naming and formatting rules. 
+* Poll codes would bring you straight to the poll, where things switch to using the full IDs. 
+* Group codes would be for inviting you into the group. Otherwise, the full ID would be use. The frontend could handle redirecting you to the right place if you're already joined.
+* Codes can be put in at `/code/<your code>` and the frontend will figure out where you need to end up. This could be a page that literally just queries the backend for the type or something and then redirects to the intended URL. 
+
 
 
