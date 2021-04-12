@@ -1,16 +1,21 @@
 ## Important Note
-Poll Buddy is still very much a work in progress. It is entirely possible that this format is not fully adhered to in the code. Every effort is being made to make the code consistent with the Wiki. This should become a non-issue in time. 
+
+Poll Buddy is still very much a work in progress. It is entirely possible that this format is not fully adhered to in
+the code. Every effort is being made to make the code consistent with the Wiki. This should become a non-issue in time.
 
 ## Naming Scheme
+
 * `PascalCase` for fields (APPLIES TO JSON TOO)
 * `lowercased_underscoring` for collection names
 
 ## Schema Documentation Formatting
+
 * collection_name
   * KeyName: Datatype
     * Description of what is stored
 
 ## Database Collections and Fields
+
 * users
   * _id: Auto generated MongoDB ID
   * FirstName: String
@@ -20,66 +25,95 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
   * LastNameLocked: Boolean
     * Determines whether or not the user can change their last name
   * UserName: String
-    * This can be set by the user only at registration. If using a school to register with, this cannot be set and will be determined by the school. 
+    * This can be set by the user only at registration. If using a school to register with, this cannot be set and will
+      be determined by the school.
   * UserNameLocked: Boolean
     * Determines whether or not the user can change their username
   * Email: String
-    * If using a school to register with, this cannot be set and will be determined by the school. 
+    * If using a school to register with, this cannot be set and will be determined by the school.
   * EmailLocked: Boolean
     * Determines whether or not the user can change their email
   * Password: (hashed and salted) String
   * Groups: Array
     * GroupIDs
-    * Note: This is redundant with groups -> Users but will increase performance at the cost of disk space usage, which is a preferable tradeoff for our uses. 
+    * Note: This is redundant with groups -> Users but will increase performance at the cost of disk space usage, which
+      is a preferable tradeoff for our uses.
   * SchoolAffiliation: String
-    * Should match what the schools list array in the backend has for school name. 
-    * By default, this field is not present. If a user registers with their school, this will be set. If a user later associates their account with a school, this will be set. If a user later disassociates their account with a school, this will be unset. 
-    * This likely has an affect on what the UserName field has. Associating with a school will likely clear the password.
+    * Should match what the schools list array in the backend has for school name.
+    * By default, this field is not present. If a user registers with their school, this will be set. If a user later
+      associates their account with a school, this will be set. If a user later disassociates their account with a
+      school, this will be unset.
+    * This likely has an affect on what the UserName field has. Associating with a school will likely clear the
+      password.
 * groups
   * _id: Auto generated MongoDB ID
   * Name: String
   * Description: String
   * Invites: Array
-    * Documents containing the following values: 
+    * Documents containing the following values:
     * Code: String
-      * 0-128 Characters, alphanumeric, user defined or auto-generated (poll admin selectable)
+      * 6-32 Characters, alphanumeric, user defined or auto-generated (group admin selectable), auto generated are 6
+        characters only. Stored as provided when user defined, all uppercase when auto generated. Checked
+        case-insensitively.
+      * Checked for uniqueness before providing/saving. Checks against the poll codes as well as they occupy the same
+        keyspace.
     * ValidFrom: Date
-      * Optional, specifies when the code starts being valid to use to join 
+      * Optional, specifies when the code starts being valid to use to join
     * ValidTo: Date
       * Optional, specifies when the code is no longer valid to use to join
     * ValidUsers: Array
       * Optional, user IDs that are allowed to use this code to join
+    * UseCounter
+      * Int, starts at 0 and counts up each time it's used.
   * Admins: Array
     * Admin User IDs
   * Polls: Array
     * PollIDs
   * Users: Array
     * UserIDs
-    * Note: This is redundant with users -> Groups but will increase performance at the cost of disk space usage, which is a preferable tradeoff for our uses. 
+    * Note: This is redundant with users -> Groups but will increase performance at the cost of disk space usage, which
+      is a preferable tradeoff for our uses.
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
   * AllowAnonymous: Boolean
-    * Set to `true` if anonymous viewing and submission is allowed. Set to `false` to require users to be logged in to interact with this poll. Any group poll will set this to `false`. 
-  * Admins: Array
-    * Admin User IDs
-    * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins. 
-  * Group: String
-    * Optional, only used if poll is a part of a group 
-    * Stores the group ID of the group that the poll is a part of
-  * Questions: Array
-    * Documents containing the following information
-    * _id: Auto generated MongoDB ID
-    * QuestionNumber: Positive Integer (polls start at 1)
-    * Visible: Boolean
-      * True if set as a question the student can see/answer, false if not.
-    * QuestionText: String
-    * AnswerChoices: Array
-      * Strings
-      * NULL can be used to indicate the answer choice is open ended. This may change in the future. 
-    * CorrectAnswers: Array (can be omitted for no grading) 
-      * Contains subset of AnswerChoices
-      * NULL indicates no-grading. This May change in the future.
+    * Set to `true` if anonymous viewing and submission is allowed. Set to `false` to require users to be logged in to
+      interact with this poll. Any group poll will set this to `false`.
+  * ShortCodes: Array
+    * Documents containing the following values:
+    * Code: String
+      * 6-32 Characters, alphanumeric, user defined or auto-generated (poll admin selectable), auto generated are 6
+        characters only. Stored as provided when user defined, all uppercase when auto generated. Checked
+        case-insensitively.
+      * Checked for uniqueness before providing/saving. Checks against the group codes as well as they occupy the same
+        keyspace.
+    * ValidFrom: Date
+      * Optional, specifies when the code starts being valid to use to join
+    * ValidTo: Date
+      * Optional, specifies when the code is no longer valid to use to join
+    * ValidUsers: Array
+      * Optional, user IDs that are allowed to use this code to join
+    * UseCounter
+      * Int, starts at 0 and counts up each time it's used.
+* Admins: Array
+  * Admin User IDs
+  * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins.
+* Group: String
+  * Optional, only used if poll is a part of a group
+  * Stores the group ID of the group that the poll is a part of
+* Questions: Array
+  * Documents containing the following information
+  * _id: Auto generated MongoDB ID
+  * QuestionNumber: Positive Integer (polls start at 1)
+  * Visible: Boolean
+    * True if set as a question the student can see/answer, false if not.
+  * QuestionText: String
+  * AnswerChoices: Array
+    * Strings
+    * NULL can be used to indicate the answer choice is open ended. This may change in the future.
+  * CorrectAnswers: Array (can be omitted for no grading)
+    * Contains subset of AnswerChoices
+    * NULL indicates no-grading. This May change in the future.
 * poll_answers
   * _id: Auto generated MongoDB ID
   * PollID: Poll's _id
@@ -90,25 +124,30 @@ Poll Buddy is still very much a work in progress. It is entirely possible that t
     * QuestionID: String
       * Question object's _id from Poll
     * Answer: String
-    * Correct: Boolean 
-      * Can be updated. Poll admin can optionally regrade answers if they have changed. 
+    * Correct: Boolean
+      * Can be updated. Poll admin can optionally regrade answers if they have changed.
 
 ## Indexes
-Indexes have been created on various fields to increase performance for common queries. Unless otherwise noted, these are alphabetically-sorted indexes (sort order = 1). In the backend, these indexes are "created" on every startup, but the database should silently skip creating them if they already exist. 
+
+Indexes have been created on various fields to increase performance for common queries. Unless otherwise noted, these
+are alphabetically-sorted indexes (sort order = 1). In the backend, these indexes are "created" on every startup, but
+the database should silently skip creating them if they already exist.
 
 ### Unique Indexes
+
 * users
   * Email
-    * Used for ensuring that multiple accounts cannot share the same email. 
+    * Used for ensuring that multiple accounts cannot share the same email.
   * UserName
-    * Used for ensuring that multiple accounts cannot share the same user name. 
+    * Used for ensuring that multiple accounts cannot share the same user name.
 
 ### Non-Unique Indexes
+
 * users
   * SchoolAffiliation
-    * Used for searching all users associated with a particular school. 
+    * Used for searching all users associated with a particular school.
 * poll_answers
   * PollID
-    * Used for searching all poll answers for a specific poll. 
+    * Used for searching all poll answers for a specific poll.
   * UserID
     * Used for searching all poll answers for a specific user. 
