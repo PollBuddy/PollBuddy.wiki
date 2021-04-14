@@ -2,7 +2,8 @@
 The base url for this route is `/api/groups`.
 - POST
   - [POST /new](#post-new)
-  - [POST /:id/edit](#post-idedit)
+  - [POST /:id/edit](#post-id-edit)
+  - [POST /:id/delete](#post-id-delete)
 
 ### POST /new
 Create a new group with a given name
@@ -17,7 +18,6 @@ Create a new group with a given name
 
 ### POST /:id/edit
 Modify group information.
-
 #### Request body (Object):
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
@@ -27,5 +27,14 @@ Modify group information.
 | Polls| Array of poll IDs linked to the group | Array[String] |  |
 | Users | Array of users with access to the group | Array[String] |  |
 | Admins | Array of users with admin access to the group | Array[String] |  |
+#### Response data:
+*Empty*
+
+### POST /:id/delete
+Delete a group from the database
+### Request body (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id| id of the group to be deleted | String |  |
 #### Response data:
 *Empty*
