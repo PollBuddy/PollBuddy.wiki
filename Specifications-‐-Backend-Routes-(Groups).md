@@ -32,7 +32,7 @@ Modify group information.
 
 ### POST /:id/delete
 Delete a group from the database
-### Request body (Object):
+#### Request body (Object):
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | id| The id of the group to be deleted. | String |  |
