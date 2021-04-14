@@ -23,10 +23,10 @@ Modify group information.
 | -------- | ----------- | ---- | ----- |
 | Action| Action to be executed. | String| Add also acts as an edit, it overwrites anything in the passed in areas. |
 | Name| Name of the group. | String |  |
-| Instructors| Array of Instructors | Array[String] |  |
-| Polls| Array of poll IDs linked to the group | Array[String] |  |
-| Users | Array of users with access to the group | Array[String] |  |
-| Admins | Array of users with admin access to the group | Array[String] |  |
+| Instructors| Array of Instructors. | Array[String] |  |
+| Polls| Array of poll IDs linked to the group. | Array[String] |  |
+| Users | Array of users with access to the group. | Array[String] |  |
+| Admins | Array of users with admin access to the group. | Array[String] |  |
 #### Response data:
 *Empty*
 
@@ -35,6 +35,6 @@ Delete a group from the database
 ### Request body (Object):
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
-| id| id of the group to be deleted | String |  |
+| id| The id of the group to be deleted. | String |  |
 #### Response data:
 *Empty*
