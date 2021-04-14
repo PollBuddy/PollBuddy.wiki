@@ -2,8 +2,8 @@
 The base url for this route is `/api/groups`.
 - POST
   - [POST /new](#post-new)
-  - [POST /:id/edit](#post-id-edit)
-  - [POST /:id/delete](#post-id-delete)
+  - [POST /:id/edit](#post-idedit)
+  - [POST /:id/delete](#post-iddelete)
 
 ### POST /new
 Create a new group with a given name
