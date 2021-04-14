@@ -4,6 +4,14 @@ The base url for this route is `/api/groups`.
   - [POST /new](#post-new)
   - [POST /:id/edit](#post-idedit)
   - [POST /:id/delete](#post-iddelete)
+  - [POST /:id/join](#post-idjoin)
+- GET
+  - [GET /](#get-)
+  - [GET /:id](#get-id)
+  - [GET /:id/polls](#get-idpolls)
+  - [GET /:id/users](#get-idusers)
+  - [GET /:id/admins](#get-idadmins)
+  - [GET /:id/join](#get-idjoin)
 
 ### POST /new
 Create a new group with a given name
@@ -38,3 +46,12 @@ Delete a group from the database
 | id| The id of the group to be deleted. | String |  |
 #### Response data:
 *Empty*
+
+### POST /:id/join
+Adds a user to the group
+#### Request body (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| userID| The id of the user to be added. | String |  |
+| groupID| The id of the group to add the user to. | String |  |
+#### Response data:
