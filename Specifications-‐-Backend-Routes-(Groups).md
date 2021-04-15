@@ -54,10 +54,8 @@ Adds a user to the group
 | -------- | ----------- | ---- | ----- |
 | userID| The id of the user to be added. | String |  |
 | groupID| The id of the group to add the user to. | String |  |
-#### Response data (Object):
-| Property | Description | Type | Notes |
-| -------- | ----------- | ---- | ----- |
-| success | Integer representation of if the user was added. | Integer | Will be a 1 if the user was added, and a 0 if not. |
+#### Response data:
+*Empty*
 
 ### GET /
 Get all the data for every group in the database. This is a debug only endpoint
