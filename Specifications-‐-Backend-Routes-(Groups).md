@@ -54,4 +54,78 @@ Adds a user to the group
 | -------- | ----------- | ---- | ----- |
 | userID| The id of the user to be added. | String |  |
 | groupID| The id of the group to add the user to. | String |  |
-#### Response data:
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| success | Integer representation of if the user was added. | Integer | Will be a 1 if the user was added, and a 0 if not. |
+
+### GET /
+Get all the data for every group in the database. This is a debug only endpoint
+#### Request body:
+*Empty*
+#### Response data (Array of Object):
+Each Object within the array has the following format.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| _id | Object ID of the group. | String |  |
+| Name | Name of group. | String |  |
+| Instructors | Array of Instructors | Array of Strings |  |
+| Polls | Array of Polls | Array of Strings |  |
+| Users | Array of Users | Array of Strings |  |
+| Admins | Array of Admins | Array of Strings |  |
+
+### GET /:id
+Get all the data for the group at the given group id
+#### Request body:
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id | Object ID of the group. | String |  |
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| _id | Object ID of the group. | String |  |
+| Name | Name of group. | String |  |
+| Instructors | Array of Instructors | Array of Strings |  |
+| Polls | Array of Polls | Array of Strings |  |
+| Users | Array of Users | Array of Strings |  |
+| Admins | Array of Admins | Array of Strings |  |
+
+### GET /:id/polls
+Gets the Polls array of the group at the given group id
+#### Request body:
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id | Object ID of the group. | String |  |
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| Polls | Array of Polls | Array of Strings |  |
+
+### GET /:id/users
+Gets the Users array of the group at the given group id
+#### Request body:
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id | Object ID of the group. | String |  |
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| Users | Array of Users | Array of Strings |  |
+
+### GET /:id/admins
+Gets the Admin array of the group at the given group id
+#### Request body:
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id | Object ID of the group. | String |  |
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| Admins | Array of Admins | Array of Strings |  |
+
+### GET /:id/join
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+none
+#### Response data (Object):
+none
