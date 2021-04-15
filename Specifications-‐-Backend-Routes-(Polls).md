@@ -51,8 +51,7 @@ Each object within the array should follow this format.
 | -------- | ----------- |
 | 400 | Invalid ID. |
 | 403 | Sign-In required. |
-| 500 | An error occurred while reading the database. |
-| 500 | An error occurred while writing to the database. |
+| 500 | An error occurred while communicating with the database. |
 
 ### GET /
 Get all polls data.
