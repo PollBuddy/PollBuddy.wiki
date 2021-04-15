@@ -58,7 +58,7 @@ Middleware to enforce login if the poll is not public (will return status `403` 
 const {checkPollPublic} = require("../modules/utils");
 // ...
 router.post('/api/:id', checkPollPublic, (req, res) => {  // "id" here represents poll's ID
-  // this route will only be reached if the poll is public or the poll is public and the user is logged in.
+  // this route will only be reached if the poll is public or if the poll is private and the user is logged in.
   // anonymous call with a private poll ID will be blocked by the middleware.
 })
 ```
