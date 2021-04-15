@@ -29,7 +29,7 @@ Modify group information.
 #### Request body (Object):
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
-| Action| Action to be executed. | String| Add also acts as an edit, it overwrites anything in the passed in areas. |
+| Action| Action to be executed (add or remove). | String| Add also acts as an edit, it overwrites anything in the passed in areas. |
 | Name| Name of the group. | String |  |
 | Instructors| Array of Instructors. | Array[String] |  |
 | Polls| Array of poll IDs linked to the group. | Array[String] |  |
