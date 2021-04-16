@@ -10,6 +10,7 @@ Significantly more information to come
 5. [/api/users/register](#apiusersregister)
 6. [/api/users/register/rpi](#apiusersregisterrpi)
 7. [/api/users/logout](#apiuserslogout)
+8. [/api/users/session](#apiuserssession)
 
 ## Login/Registration Process
 The login and registration system is a bit complex out of necessity to handle the different ways of logging in and registering. This guide hopes to break that down into something more understandable.
@@ -198,6 +199,17 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
+
+## /api/users/session
+### GET
+* This route is called by frontend internal JS when attempting to retrieve a past session. It sends userData for a past session if it exists.
+* GET Parameters: None
+* POST Data: None
+* Returns: None
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
 
 
 
