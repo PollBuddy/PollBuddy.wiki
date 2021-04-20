@@ -200,16 +200,6 @@ There are two ways to have an account with Poll Buddy, by registering through yo
     * {string} path - Express path
     * {callback} callback - function handler for route
 
-## /api/users/session
-### GET
-* This route is called by frontend internal JS when attempting to retrieve a past session. It sends userData for a past session if it exists.
-* GET Parameters: None
-* POST Data: None
-* Returns: None
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
-
 
 
 
