@@ -10,7 +10,7 @@ Significantly more information to come
 5. [/api/users/register](#apiusersregister)
 6. [/api/users/register/rpi](#apiusersregisterrpi)
 7. [/api/users/logout](#apiuserslogout)
-8. [/api/users/session](#apiuserssession)
+8. [/api/users/id/edit](#apiusersidedit)
 
 ## Login/Registration Process
 The login and registration system is a bit complex out of necessity to handle the different ways of logging in and registering. This guide hopes to break that down into something more understandable.
@@ -190,12 +190,35 @@ There are two ways to have an account with Poll Buddy, by registering through yo
     * {string} path - Express path
     * {callback} callback - function handler for route
 
+
 ### POST
 * This route is not used. It is simply there to have some response to /api/users/logout when using POST.
 * GET Parameters: None
 * POST Data: None
 * Returns:
   * Status 501: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
+## /api/users/id/edit
+### POST
+* This route is used to modify user information
+* GET Parameters: None
+* POST Data:
+  * Action: string
+  * FirstName: string
+  * LastName: string
+  * UserName: string
+  * Email: string
+  * Password: string
+  
+* Returns:
+  * On success:
+    * Status 200
+  * On failure:
+    * Status 400
+    * Status 500
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
