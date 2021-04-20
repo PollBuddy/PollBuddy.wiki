@@ -76,7 +76,7 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
-  * AllowAnonymous: Boolean
+  * Public: Boolean
     * Set to `true` if anonymous viewing and submission is allowed. Set to `false` to require users to be logged in to
       interact with this poll. Any group poll will set this to `false`.
   * ShortCodes: Array
