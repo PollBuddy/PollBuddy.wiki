@@ -95,25 +95,25 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       * Optional, user IDs that are allowed to use this code to join
     * UseCounter
       * Int, starts at 0 and counts up each time it's used.
-* Admins: Array
-  * Admin User IDs
-  * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins.
-* Group: String
-  * Optional, only used if poll is a part of a group
-  * Stores the group ID of the group that the poll is a part of
-* Questions: Array
-  * Documents containing the following information
-  * _id: Auto generated MongoDB ID
-  * QuestionNumber: Positive Integer (polls start at 1)
-  * Visible: Boolean
-    * True if set as a question the student can see/answer, false if not.
-  * QuestionText: String
-  * AnswerChoices: Array
-    * Strings
-    * NULL can be used to indicate the answer choice is open ended. This may change in the future.
-  * CorrectAnswers: Array (can be omitted for no grading)
-    * Contains subset of AnswerChoices
-    * NULL indicates no-grading. This May change in the future.
+    * Admins: Array
+      * Admin User IDs
+      * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins.
+    * Group: String
+      * Optional, only used if poll is a part of a group
+      * Stores the group ID of the group that the poll is a part of
+    * Questions: Array
+      * Documents containing the following information
+      * _id: Auto generated MongoDB ID
+      * QuestionNumber: Positive Integer (polls start at 1)
+      * Visible: Boolean
+        * True if set as a question the student can see/answer, false if not.
+      * QuestionText: String
+      * AnswerChoices: Array
+        * Strings
+        * NULL can be used to indicate the answer choice is open ended. This may change in the future.
+      * CorrectAnswers: Array (can be omitted for no grading)
+        * Contains subset of AnswerChoices
+        * NULL indicates no-grading. This May change in the future.
 * poll_answers
   * _id: Auto generated MongoDB ID
   * PollID: Poll's _id
