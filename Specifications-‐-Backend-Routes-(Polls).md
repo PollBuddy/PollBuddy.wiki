@@ -20,21 +20,45 @@ Create a new poll with a specific name.
 | ID | Object ID of the new poll. | String |  |
 
 ### POST /:id/edit
-Modify (add, delete, edit) questions questions of a poll with a specific id. This essentially overwrites the existing content. 
+Modify (add, delete, edit) questions questions of a poll with a specific id. This essentially overwrites the existing content. Sent properties will override the existing ones. Optional properties will only be updated if it is present in the request body.
 
-Ideally for a user to edit a poll, the frontend should first call `GET /api/polls/:id` to get the questions of that poll and render it to the user. The user can then modify (add, delete, edit) questions locally in the frontend. Finally, to save the changes, call this endpoint with the modified data. To delete every questions of the poll, call this endpoint with a empty array `[]`.
+Ideally for a user to edit a poll, the frontend should first call `GET /api/polls/:id` to get the questions of that poll and render it to the user. The user can then modify (add, delete, edit) questions and other properties of the poll locally in the frontend. Finally, to save the changes, call this endpoint with the modified data. To delete every questions of the poll, call this endpoint with a empty array `[]`. 
 
 #### Request body (Array of Object):
 Each object within the array should follow this format. Send an empty array to remove all questions.
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
+| Name | New name for the poll. | String | Optional. Must be between 3-30 characters. |
+| Public | Allow anonymous submission (true) or not (false). | Boolean | Optional. |
+| ShortCodes | List of shortcodes. | Array[ShortCode] | Optional. |
+| Admins | Array of admins' ID who has permission to modify this poll. | Array[String] | Optional. |
 | QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
+| Group | Group ID that the poll belongs to. | String | Optional. |
+| Questions | Array of questions. | Array[Question] | Optional. |
+
+Format of a ShortCode:
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| Code | User-defined or auto generated short code. | String | 6-32 Characters, alphanumeric. auto generated are 6 characters only. Stored as provided when user defined, all uppercase when auto generated. Checked case-insensitively. |
+| ValidFrom |  Specifies when the code starts being valid to use to join. | Date ] | Optional. |
+| ValidTo |  Specifies when the code is no longer valid to use to join. | Date | Optional. |
+| ValidUsers | User IDs that are allowed to use this code to join. | Array[String] | Optional. |
+| UseCounter | Starts at 0 and counts up each time it's used. | Number | Must be greater than `0`. |
+
+Format of a Question:
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
 | QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
 | AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
 | CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
 #### Response data:
 *Empty*
+#### Possible Errors:
+| Status | Description |
+| -------- | ----------- |
+| 400 | Invalid ID. |
+| 500 | An error occurred while communicating with the database. |
 
 ### POST /:id/submit
 Submit/re-submit answer to the poll with the given `id`. Depending on the `Public` attribute of the poll it might requires sign-in. Resubmission for logged-in user will overwrite it's previous record. Anonymous resubmit will result in a new record.
