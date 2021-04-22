@@ -8,6 +8,18 @@ The base url for this route is `/api/polls`.
   - [GET /](#get-)
   - [GET /:id](#get-id)
 
+## Poll Question Types
+- Multiple Choice
+  - Currently supported and implemented.
+- True/False
+  - Unsupported, planned.
+- Open Text
+  - Partially supported, needs work.
+- Checkbox (Single or multiple)
+  - Unsupported, planned.
+
+## Routes
+
 ### POST /new
 Create a new poll with a specific name.
 #### Request body (Object):
