@@ -37,6 +37,21 @@ const {createResponse} = require("../modules/utils");
 return res.status(200).send(createResponse(null, error))  // failure response must have field `error`
 ```
 
+### validateID
+Check if mongo ID exists for a specific Collection. Returns a `objectID` (ready to pass into mongo queries) object if valid or `null` if ID not found. Sample usage below:
+```js
+// object de-structuring, only import relevant modules 
+const {validateID} = require("../modules/utils");
+// ...
+router.get('/api/test', async (req,res) => {  // async function
+  const id = await validateID("polls", req.params.id);
+  if (!id) {  // ID not found
+    return res.status(400).send(createResponse(null, "Invalid ID."));
+  }
+  // some code...
+})
+```
+
 ### isLoggedIn(req)
 Returns `true` if logged in and `false` if not. Sample usage below:
 ```js
