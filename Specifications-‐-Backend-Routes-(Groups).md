@@ -107,6 +107,8 @@ Adds a user to the group
 #### Response data:
 *Empty*
 
+# GET
+
 ### GET /new
 This route is not used. It only exists so endpoints are not dropped.
 Throws 405: "GET is not available for this route. Use POST."
