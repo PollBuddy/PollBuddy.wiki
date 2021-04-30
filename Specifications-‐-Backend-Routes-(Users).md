@@ -32,7 +32,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-  * Status 200: `{ "result": "success", "data": "User Routes" }`
+  * Status 405: `{ "result": "failure", "error": "Route is not available" }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
@@ -42,7 +42,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-    * Status 200: `{ "result": "success", "data": "User Routes" }`
+    * Status 405: `{ "result": "failure", "error": "Route is not available" }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
@@ -54,7 +54,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-  * Status 501: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
+  * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
@@ -102,7 +102,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-  * Status 501: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
+  * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
@@ -114,7 +114,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-    * Status 501: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
+    * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
@@ -196,7 +196,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-  * Status 501: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
+  * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
