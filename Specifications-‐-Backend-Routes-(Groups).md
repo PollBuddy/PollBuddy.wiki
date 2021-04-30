@@ -131,6 +131,8 @@ _Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
 
+***
+
 ## POST
 
 ### POST /new
