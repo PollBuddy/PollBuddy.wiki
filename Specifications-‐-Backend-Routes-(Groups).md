@@ -30,6 +30,7 @@ Create a new group with a given name
 | -------- | ----------- | ---- | ----- |
 | Name | Name of the new group. | String | Needs to be between `3` to `30` characters long. |
 #### Response data:
+Status 200:
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | ID | Object ID of the new group. | String |  |
