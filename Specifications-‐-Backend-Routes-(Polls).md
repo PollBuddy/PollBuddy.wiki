@@ -1,13 +1,25 @@
 ## Overview
 The base url for this route is `/api/polls`.
+- GET
+  - [GET /new](#get-new)
+  - [GET /:id/edit](#get-idedit)
+  - [GET /:id/submit](#get-idsubmit)
+  - [GET /pollAnswers](#get-pollAnswers)
+  - [GET /:id/delete](#get-iddelete)
+  - [GET /](#get-)
+  - [GET /:id](#get-id)
+  - [GET /:id/view](#get-idview)
+  - [GET /:id/results](#get-idresults) 
 - POST
   - [POST /new](#post-new)
   - [POST /:id/edit](#post-idedit)
   - [POST /:id/submit](#post-idsubmit)
-- GET
-  - [GET /](#get-)
-  - [GET /:id](#get-id)
-
+  - [POST /pollAnswers](#post-pollAnswers)
+  - [POST /:id/delete](#post-iddelete)
+  - [POST /](#post-)
+  - [POST /:id](#post-id)
+  - [POST /:id/view](#post-idview)
+  - [POST /:id/results](#post-idresults) 
 ## Poll Question Types
 - Multiple Choice
   - Currently supported and implemented.
@@ -19,6 +31,88 @@ The base url for this route is `/api/polls`.
   - Unsupported, planned.
 
 ## Routes
+
+## GET
+
+### GET /new
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "GET is not available for this route. Use POST."
+
+### GET /:id/edit
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "GET is not available for this route. Use POST."
+
+### GET /:id/submit
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "GET is not available for this route. Use POST."
+
+### GET /pollAnswers
+TODO
+
+### GET /:id/delete
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "GET is not available for this route. Use POST."
+
+### GET /
+Get all polls data.
+#### Request body:
+*Empty*
+#### Response data (Array of Object):
+Each Object within the array as the following format.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| _id | Object ID of the poll. | String |  |
+| Name | Name of poll | String |  |
+| Questions | Array of Questions (see below) | Array | May be an empty array. |
+
+Format of Questions.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
+| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
+| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
+| CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
+| Visible | whether students will be able to see the graded result or not. | Boolean |  |
+
+### GET /:id
+Get data of a single poll with the specified id.
+#### Request body:
+*Empty*
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| _id | Object ID of the poll. | String |  |
+| Name | Name of poll | String |  |
+| Questions | Array of Questions (see below) | Array | May be an empty array. |
+
+Format of Questions.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
+| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
+| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
+| CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
+| Visible | whether students will be able to see the graded result or not. | Boolean |  |
+
+### GET /:id/view
+TODO
+
+### GET /:id/results
+TODO
+
+## POST
 
 ### POST /new
 Create a new poll with a specific name.
@@ -89,43 +183,41 @@ Each object within the array should follow this format.
 | 403 | Sign-In required. |
 | 500 | An error occurred while communicating with the database. |
 
-### GET /
-Get all polls data.
+### POST /pollAnswers
+This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-*Empty*
-#### Response data (Array of Object):
-Each Object within the array as the following format.
-| Property | Description | Type | Notes |
-| -------- | ----------- | ---- | ----- |
-| _id | Object ID of the poll. | String |  |
-| Name | Name of poll | String |  |
-| Questions | Array of Questions (see below) | Array | May be an empty array. |
-
-Format of Questions.
-| Property | Description | Type | Notes |
-| -------- | ----------- | ---- | ----- |
-| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
-| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
-| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
-| CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
-| Visible | whether students will be able to see the graded result or not. | Boolean |  |
-
-### GET /:id
-Get data of a single poll with the specified id.
-#### Request body:
-*Empty*
+_Empty_
 #### Response data (Object):
-| Property | Description | Type | Notes |
-| -------- | ----------- | ---- | ----- |
-| _id | Object ID of the poll. | String |  |
-| Name | Name of poll | String |  |
-| Questions | Array of Questions (see below) | Array | May be an empty array. |
+Status 405: "POST is not available for this route. Use GET.
 
-Format of Questions.
-| Property | Description | Type | Notes |
-| -------- | ----------- | ---- | ----- |
-| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
-| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
-| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
-| CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
-| Visible | whether students will be able to see the graded result or not. | Boolean |  |
+### POST /:id/delete
+TODO
+
+### POST /
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "POST is not available for this route. Use GET.
+
+### POST /:id
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "POST is not available for this route. Use GET.
+
+### POST /:id/view
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "POST is not available for this route. Use GET.
+
+### POST /:id/results
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "POST is not available for this route. Use GET.
+
