@@ -34,6 +34,8 @@ Create a new group with a given name
 | -------- | ----------- | ---- | ----- |
 | ID | Object ID of the new group. | String |  |
 
+***
+
 ### POST /:id/edit
 Modify group information.
 #### Request body (Object):
@@ -48,6 +50,8 @@ Modify group information.
 #### Response data:
 *Empty*
 
+***
+
 ### POST /:id/delete
 Delete a group from the database
 #### Request body (Object):
@@ -57,6 +61,8 @@ Delete a group from the database
 #### Response data:
 *Empty*
 
+***
+
 ### POST /
 This route is not used. It only exists so endpoints are not dropped.
 Throws 405: "POST is not available for this route. Use GET."
@@ -64,6 +70,8 @@ Throws 405: "POST is not available for this route. Use GET."
 none
 #### Response data (Object):
 none
+
+***
 
 ### POST /:id
 This route is not used. It only exists so endpoints are not dropped.
@@ -73,6 +81,8 @@ none
 #### Response data (Object):
 none
 
+***
+
 ### POST /:id/polls
 This route is not used. It only exists so endpoints are not dropped.
 Throws 405: "POST is not available for this route. Use GET."
@@ -80,6 +90,8 @@ Throws 405: "POST is not available for this route. Use GET."
 none
 #### Response data (Object):
 none
+
+***
 
 ### POST /:id/users
 This route is not used. It only exists so endpoints are not dropped.
@@ -89,6 +101,8 @@ none
 #### Response data (Object):
 none
 
+***
+
 ### POST /:id/admins
 This route is not used. It only exists so endpoints are not dropped.
 Throws 405: "POST is not available for this route. Use GET."
@@ -96,6 +110,8 @@ Throws 405: "POST is not available for this route. Use GET."
 none
 #### Response data (Object):
 none
+
+***
 
 ### POST /:id/join
 Adds a user to the group
@@ -127,6 +143,8 @@ none
 #### Response data (Object):
 none
 
+***
+
 ### GET :id/delete
 This route is not used. It only exists so endpoints are not dropped.
 Throws 405: "GET is not available for this route. Use POST."
@@ -134,6 +152,8 @@ Throws 405: "GET is not available for this route. Use POST."
 none
 #### Response data (Object):
 none
+
+***
 
 ### GET /
 Get all the data for every group in the database. This is a debug only endpoint
@@ -149,6 +169,8 @@ Each Object within the array has the following format.
 | Polls | Array of Polls | Array of Strings |  |
 | Users | Array of Users | Array of Strings |  |
 | Admins | Array of Admins | Array of Strings |  |
+
+***
 
 ### GET /:id
 Get all the data for the group at the given group id
@@ -166,6 +188,8 @@ Get all the data for the group at the given group id
 | Users | Array of Users | Array of Strings |  |
 | Admins | Array of Admins | Array of Strings |  |
 
+***
+
 ### GET /:id/polls
 Gets the Polls array of the group at the given group id
 #### Request body:
@@ -176,6 +200,8 @@ Gets the Polls array of the group at the given group id
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | Polls | Array of Polls | Array of Strings |  |
+
+***
 
 ### GET /:id/users
 Gets the Users array of the group at the given group id
@@ -188,6 +214,8 @@ Gets the Users array of the group at the given group id
 | -------- | ----------- | ---- | ----- |
 | Users | Array of Users | Array of Strings |  |
 
+***
+
 ### GET /:id/admins
 Gets the Admin array of the group at the given group id
 #### Request body:
@@ -198,6 +226,8 @@ Gets the Admin array of the group at the given group id
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | Admins | Array of Admins | Array of Strings |  |
+
+***
 
 ### GET /:id/join
 This route is not used. It only exists so endpoints are not dropped.
