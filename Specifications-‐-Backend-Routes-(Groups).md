@@ -74,7 +74,7 @@ Status 500: "An error occurred while writing to the database"
 ### POST /
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+Empty
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
