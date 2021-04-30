@@ -41,12 +41,16 @@ _Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
 
+***
+
 ### GET /:id/edit
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
 _Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
+
+***
 
 ### GET /:id/submit
 This route is not used. It only exists so endpoints are not dropped.
@@ -55,8 +59,12 @@ _Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
 
+***
+
 ### GET /pollAnswers
 TODO
+
+***
 
 ### GET /:id/delete
 This route is not used. It only exists so endpoints are not dropped.
@@ -64,6 +72,8 @@ This route is not used. It only exists so endpoints are not dropped.
 _Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
+
+***
 
 ### GET /
 Get all polls data.
@@ -86,6 +96,8 @@ Format of Questions.
 | CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
 
+***
+
 ### GET /:id
 Get data of a single poll with the specified id.
 #### Request body:
@@ -106,11 +118,17 @@ Format of Questions.
 | CorrectAnswers | Array of correct answers or `null`. | Array[String] | Can have multiple correct answers. Set value to `null` for no-grading. |
 | Visible | whether students will be able to see the graded result or not. | Boolean |  |
 
+***
+
 ### GET /:id/view
 TODO
 
+***
+
 ### GET /:id/results
 TODO
+
+***
 
 ## POST
 
@@ -124,6 +142,8 @@ Create a new poll with a specific name.
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | ID | Object ID of the new poll. | String |  |
+
+***
 
 ### POST /:id/edit
 Modify (add, delete, edit) questions questions of a poll with a specific id. This essentially overwrites the existing content. Sent properties will override the existing ones. Optional properties will only be updated if it is present in the request body.
@@ -166,6 +186,8 @@ Format of a Question:
 | 400 | Invalid ID. |
 | 500 | An error occurred while communicating with the database. |
 
+***
+
 ### POST /:id/submit
 Submit/re-submit answer to the poll with the given `id`. Depending on the `Public` attribute of the poll it might requires sign-in. Resubmission for logged-in user will overwrite it's previous record. Anonymous resubmit will result in a new record.
 #### Request body (Array of Object):
@@ -183,6 +205,8 @@ Each object within the array should follow this format.
 | 403 | Sign-In required. |
 | 500 | An error occurred while communicating with the database. |
 
+***
+
 ### POST /pollAnswers
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
@@ -190,8 +214,12 @@ _Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
+***
+
 ### POST /:id/delete
 TODO
+
+***
 
 ### POST /
 This route is not used. It only exists so endpoints are not dropped.
@@ -200,6 +228,8 @@ _Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
+***
+
 ### POST /:id
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
@@ -207,12 +237,16 @@ _Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
+***
+
 ### POST /:id/view
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
 _Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
+
+***
 
 ### POST /:id/results
 This route is not used. It only exists so endpoints are not dropped.
