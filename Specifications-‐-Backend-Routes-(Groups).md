@@ -34,6 +34,8 @@ Status 200:
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
 | ID | Object ID of the new group. | String |  |
+Status 400: Invalid request body, see error message for details
+Status 500: "An error occurred while writing to the database."
 
 ***
 
@@ -49,7 +51,8 @@ Modify group information.
 | Users | Array of users with access to the group. | Array[String] |  |
 | Admins | Array of users with admin access to the group. | Array[String] |  |
 #### Response data:
-*Empty*
+Status 200: TODO
+
 
 ***
 
@@ -60,7 +63,9 @@ Delete a group from the database
 | -------- | ----------- | ---- | ----- |
 | id| The id of the group to be deleted. | String |  |
 #### Response data:
-*Empty*
+Status 200: "Success"
+Status 400: "Invalid request body or ObjectID"
+Status 500: "An error occurred while writing to the database"
 
 ***
 
@@ -117,7 +122,9 @@ Adds a user to the group
 | userID| The id of the user to be added. | String |  |
 | groupID| The id of the group to add the user to. | String |  |
 #### Response data:
-*Empty*
+Status 200: "Success"
+Status 400: "Invalid user ID" or "Invalid group ID"
+Status 500: "An error occurred while accessing the database."
 
 ## GET
 
