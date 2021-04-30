@@ -21,6 +21,8 @@ The base url for this route is `/api/groups`.
   - [GET /:id/admins](#get-idadmins)
   - [GET /:id/join](#get-idjoin)
 
+## POST
+
 ### POST /new
 Create a new group with a given name
 #### Request body (Object):
