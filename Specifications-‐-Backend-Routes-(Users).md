@@ -11,6 +11,8 @@ Significantly more information to come
 6. [/api/users/register/rpi](#apiusersregisterrpi)
 7. [/api/users/logout](#apiuserslogout)
 8. [/api/users/id/edit](#apiusersidedit)
+9. [/api/users/id](#apiusersid)
+10. [/api/users/id/groups](#apiusersidgroups)
 
 ## Login/Registration Process
 The login and registration system is a bit complex out of necessity to handle the different ways of logging in and registering. This guide hopes to break that down into something more understandable.
@@ -202,6 +204,16 @@ There are two ways to have an account with Poll Buddy, by registering through yo
     * {callback} callback - function handler for route
 
 ## /api/users/id/edit
+### GET
+* This route is not used. It is simply there to have some response to /api/users/id/edit when using GET
+* GET Parameters: None
+* POST Data: None
+* Returns:
+    * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
 ### POST
 * This route is used to modify user information
 * GET Parameters: None
@@ -222,6 +234,34 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
+
+## /api/users/id
+### GET
+TODO
+
+### POST
+* This route is not used. It is simply there to have some response to /api/users/id when using POST
+* GET Parameters: None
+* POST Data: None
+* Returns:
+    * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
+## /api/users/id/groups
+### GET
+* This route is not used. It is simply there to have some response to /api/users/id/groups when using GET
+* GET Parameters: None
+* POST Data: None
+* Returns:
+    * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
+* Parameters:
+    * {string} path - Express path
+    * {callback} callback - function handler for route
+
+### POST
+TODO
 
 
 
