@@ -74,7 +74,7 @@ Status 500: "An error occurred while writing to the database"
 ### POST /
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-Empty
+_Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
@@ -83,7 +83,7 @@ Status 405: "POST is not available for this route. Use GET.
 ### POST /:id
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
@@ -92,7 +92,7 @@ Status 405: "POST is not available for this route. Use GET.
 ### POST /:id/polls
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
@@ -101,7 +101,7 @@ Status 405: "POST is not available for this route. Use GET.
 ### POST /:id/users
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
@@ -110,7 +110,7 @@ Status 405: "POST is not available for this route. Use GET.
 ### POST /:id/admins
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "POST is not available for this route. Use GET.
 
@@ -133,7 +133,7 @@ Status 500: "An error occurred while accessing the database."
 ### GET /new
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
 
@@ -142,7 +142,7 @@ Status 405: "GET is not available for this route. Use POST."
 ### GET /:id/edit
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
 
@@ -151,7 +151,7 @@ Status 405: "GET is not available for this route. Use POST."
 ### GET :id/delete
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
 
@@ -234,6 +234,6 @@ Gets the Admin array of the group at the given group id
 ### GET /:id/join
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
-none
+_Empty_
 #### Response data (Object):
 Status 405: "GET is not available for this route. Use POST."
