@@ -51,7 +51,9 @@ Modify group information.
 | Users | Array of users with access to the group. | Array[String] |  |
 | Admins | Array of users with admin access to the group. | Array[String] |  |
 #### Response data:
-Status 200: TODO
+Status 200: "Success"
+Status 400: "Invalid request body or ObjectID"
+Status 500: "An error occurred while writing to the database"
 
 
 ***
@@ -64,7 +66,7 @@ Delete a group from the database
 | id| The id of the group to be deleted. | String |  |
 #### Response data:
 Status 200: "Success"
-Status 400: "Invalid request body or ObjectID"
+Status 400: "Invalid ID"
 Status 500: "An error occurred while writing to the database"
 
 ***
