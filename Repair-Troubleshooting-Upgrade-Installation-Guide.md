@@ -26,6 +26,7 @@ TODO: Steps to update Node packages.
 
 ## Notes
 - Must be done with a local Node installation for the time being. Methods do not yet exist for this to be done in Docker at this time. 
+- React update: https://github.com/facebook/create-react-app/blob/master/CHANGELOG.md
 
 ## Useful Commands
 - `npm audit` - Shows what packages have vulnerabilities.
