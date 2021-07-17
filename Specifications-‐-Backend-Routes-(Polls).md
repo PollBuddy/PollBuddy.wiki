@@ -121,8 +121,23 @@ Format of Questions.
 ***
 
 ### GET /:id/view
-TODO
+Validate a poll with its specified id, and send open questions to the poll 
+#### Request body:
+*Empty*
+#### Response data (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id | Object ID of the poll. | String |  |
+| Questions | Array of Questions (see below) | Array | May be an empty array. |
 
+Format of Questions.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| QuestionNumber | Number of the question. | Number | Numbering starts at `1`. |
+| QuestionText | Content of the question. | String | Cannot be empty, and should be less than `512` characters. |
+| AnswerChoices | Array of possible choices or `null`. | Array[String] | Set value to `null` for open-ended. |
+| MaxAllowedChoices | Maximum number of allowed choices. | Number | Numbering starts at `1`. |
+| TimeLimit | Number of seconds to answer a poll question. | Number |  |
 ***
 
 ### GET /:id/results
