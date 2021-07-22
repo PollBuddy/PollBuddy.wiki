@@ -121,13 +121,13 @@ Format of Questions.
 ***
 
 ### GET /:id/view
-Validate a poll with its specified id, and send open questions to the poll 
+Returns an array containing details about the currently open/available question(s) for a given poll ID.
 #### Request body:
 *Empty*
 #### Response data (Object):
 | Property | Description | Type | Notes |
 | -------- | ----------- | ---- | ----- |
-| id | Object ID of the poll. | String |  |
+| PollID | Object ID of the poll. | String |  |
 | Questions | Array of Questions (see below) | Array | May be an empty array. |
 
 Format of Questions.
