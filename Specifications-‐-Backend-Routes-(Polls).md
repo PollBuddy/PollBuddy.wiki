@@ -250,7 +250,18 @@ Status 405: "POST is not available for this route. Use GET.
 ***
 
 ### POST /:id/delete
-TODO
+Delete a poll from the collection of polls, using the specified poll's id 
+#### Request body (Array of Object):
+Each object within the array should follow this format.
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| id | Object ID of the poll. | String |  |
+#### Response data:
+*Empty*
+#### Possible Errors:
+| Status | Description |
+| -------- | ----------- |
+| 500 | An error occurred while communicating with the database. |
 
 ***
 
