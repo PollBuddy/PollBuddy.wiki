@@ -237,7 +237,16 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 
 ## /api/users/id
 ### GET
-TODO
+* _NOTE: This is a debug route, which will be only available when running in development mode soon._
+* This route is used to get the [full user information](https://github.com/PollBuddy/PollBuddy/wiki/Specifications-%E2%80%90-User-Data) stored in the database
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * On success: Status 200: `{ Username,eMail,Password,FirstName,LastName }`
+  * On failure: Status 500
+* Parameters:
+  * {string} path - Express path
+  * {callback} callback - function handler for route
 
 ### POST
 * This route is not used. It is simply there to have some response to /api/users/id when using POST
