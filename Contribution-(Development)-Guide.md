@@ -79,6 +79,16 @@ To test your changes, you can run `docker-compose -f docker-compose.dev.yml up -
 
 If you would like, you can also run in production mode with `docker-compose up --build`, or `docker-compose up -d --build`. The first one will show logs in your terminal, and the second one will run it entirely in the background. 
 
+Once the Docker commands finish running, you can access various portions of the app as shown below:
+
+The Frontend is available at [http://localhost:7655](http://localhost:7655).
+
+The Backend is available at [http://localhost:7655/api](http://localhost:7655/api).
+
+The Reporting interface is available at [http://localhost:7655/reporting](http://localhost:7655/reporting).
+
+The Database is also available at `localhost:27017` in development mode only. 
+
 You can also run `docker-compose -f docker-compose.lint.yml up --build` to check your code against our linting rules. These help ensure code is of high quality and neatly formatted. Errors need to be fixed. Warnings can be ignored but this is frowned upon. Occasionally you may find a rule that is not working correctly or you do not agree with. Please feel free to open an issue discussing this (or comment in the issue you're working on) if you'd like. 
 
 ### Committing
