@@ -1,5 +1,23 @@
 ## Routes Formation
 
+- Backend Routes: Misc
+
+  **Base URL** `/`
+
+     GET
+     ```
+     GET /
+     homepage root
+     this shouldn't be requested of the backend
+     provides "OK" response
+     ```
+     ```
+     GET /api
+     api root
+     no data, default response to avoid 404 indicate the api is functioning
+     provides "OK" response
+     ```
+
 - Backend Routes: Groups
 
   **Base URL** `/api/groups`
