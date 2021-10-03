@@ -31,11 +31,12 @@ The frontend and backend both use Node, and both need to be updated separately. 
     2. Run `npm install packagename@latest` to update the package to the newest version.
 5. (frontend only) Check https://github.com/facebook/create-react-app/blob/main/CHANGELOG.md against the version in `package.json` to see if there's a new version available, and follow the directions on that site to update if so. 
 6. Run `npm outdated` again, and make sure it does not list any remaining packages. If it does, follow step 4 again. 
-7. Test that there are no obvious problems after updating by starting the app and making sure there are no new errors/warnings, and everything looks ok. 
-8. `cd` into the `backend` folder.
-9. Repeat steps 3, 4, 6 and 7.
-10. Test that both frontend and backend work together. 
-11. Done!
+7. Run `npm audit` to check for any vulnerabilities. If none, great! If some, try `npm audit fix` or check Google for possible solutions. Some will not be possible to fix in the frontend due to the way `create-react-app` works, this is okay. Repeat this step until `found 0 vulnerabilities`, or as few as possible. 
+8. Test that there are no obvious problems after updating by starting the app and making sure there are no new errors/warnings, and everything looks ok. 
+9. `cd` into the `backend` folder.
+10. Repeat steps 3, 4, 6, 7 and 8.
+11. Test that both frontend and backend work together. 
+12. Done!
 
 ## Notes
 - Must be done with a local Node installation for the time being. Methods do not yet exist for this to be done in Docker at this time. 
