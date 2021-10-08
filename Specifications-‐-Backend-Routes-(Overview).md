@@ -2,6 +2,18 @@
 
 - Backend Routes: Misc
 
+  **Error routes**
+    ```
+    404
+    triggered upon requesting any undefined route
+    provides "Not Found" response
+    ```
+    ```
+    5XX
+    triggered upon errors within the server
+    provides varying response number depending on error
+    provides "500 - server error" response if not status code provided
+    ```
   **Base URL** `/`
 
      GET
