@@ -34,10 +34,6 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
   * EmailLocked: Boolean
     * Determines whether or not the user can change their email
   * Password: (hashed and salted) String
-  * Groups: Array
-    * GroupIDs
-    * Note: This is redundant with groups -> Users but will increase performance at the cost of disk space usage, which
-      is a preferable tradeoff for our uses.
   * SchoolAffiliation: String
     * Should match what the schools list array in the backend has for school name.
     * By default, this field is not present. If a user registers with their school, this will be set. If a user later
@@ -62,17 +58,15 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
     * ValidTo: Date
       * Optional, specifies when the code is no longer valid to use to join
     * ValidUsers: Array
-      * Optional, user IDs that are allowed to use this code to join
+      * Optional, user `_id`s that are allowed to use this code to join
     * UseCounter
       * Int, starts at 0 and counts up each time it's used.
-  * Admins: Array
-    * Admin User IDs
-  * Polls: Array
-    * PollIDs
   * Users: Array
-    * UserIDs
-    * Note: This is redundant with users -> Groups but will increase performance at the cost of disk space usage, which
-      is a preferable tradeoff for our uses.
+    * User `_id`s
+  * Admins: Array
+    * User `_id`s
+  * Polls: Array
+    * Poll `_id`s
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
@@ -92,15 +86,15 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
     * ValidTo: Date
       * Optional, specifies when the code is no longer valid to use to join
     * ValidUsers: Array
-      * Optional, user IDs that are allowed to use this code to join
+      * Optional, user `_id`s that are allowed to use this code to join
     * UseCounter
       * Int, starts at 0 and counts up each time it's used.
   * Admins: Array
-    * Admin User IDs
+    * User `_id`s
     * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins.
-  * Group: String
+  * Group: Group `_id`
     * Optional, only used if poll is a part of a group
-    * Stores the group ID of the group that the poll is a part of
+    * Stores the group `_id` of the group that the poll is a part of
   * Questions: Array
     * Documents containing the following information
     * _id: Auto generated MongoDB ID
@@ -115,8 +109,8 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       * Contains subset of AnswerChoices
 * poll_answers
   * _id: Auto generated MongoDB ID
-  * PollID: Poll's _id
-  * UserID: User's _id
+  * PollID: Poll's `_id`
+  * UserID: User's `_id`
     * Optional, only used if the user is logged in.
   * Answers: Array
     * Documents
