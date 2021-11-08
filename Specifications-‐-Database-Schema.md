@@ -41,6 +41,8 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       school, this will be unset.
     * This likely has an affect on what the UserName field has. Associating with a school will likely clear the
       password.
+  * SiteAdmin: Boolean
+    * This determines if a user is a site admin, which gives access to some protected areas of the site and other functionality. 
 * groups
   * _id: Auto generated MongoDB ID
   * Name: String
