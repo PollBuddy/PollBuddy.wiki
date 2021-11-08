@@ -14,7 +14,7 @@
 
 **eMail:**
 * Use [joi](https://www.npmjs.com/package/joi): `email: Joi.string().email({tlds: {allow: false}, minDomainSegments: 2}).max(320).required()`
-* [Case insensitivel](https://stackoverflow.com/questions/9807909/are-email-addresses-case-sensitive), but store with case preserved. Convert both to lowercase for comparing.
+* [Case insensitive](https://stackoverflow.com/questions/9807909/are-email-addresses-case-sensitive), but store with case preserved. Convert both to lowercase for comparing.
 * By default, users are allowed to change this after registration. If using school registration, this may be automatically set and/or locked for editing. 
 
 **Password:** 
