@@ -43,6 +43,10 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       password.
   * SiteAdmin: Boolean
     * This determines if a user is a site admin, which gives access to some protected areas of the site and other functionality. 
+  * ResetPasswordToken: String
+    * This is created when a user tries to reset their password through the "forgot password" functionality. It's created by the backend and consists of 64 randomly generated letters and numbers in the keyspace `A-Za-z0-9`. 
+  * ResetPasswordTokenExpiration: Date
+    * This is generated alongside `ResetPasswordToken`, and is set to the current (server) time + 1 hour. 
 * groups
   * _id: Auto generated MongoDB ID
   * Name: String
