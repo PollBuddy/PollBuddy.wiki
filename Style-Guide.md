@@ -28,17 +28,18 @@ For the logo font we use [Fredoka One](https://fonts.google.com/specimen/Fredoka
 
 'Term" is the official name of the item, whereas "What it refers to" offers alternative ways to describe the Term, but these should not be used in an official capacity. 
 
-| Term             | What it refers to                                                                            |
-|------------------|----------------------------------------------------------------------------------------------|
-| `People`         | Users, Students, someone registered on Poll Buddy                                            |
-| `Groups`         | Classes, can contain `Polls` and `People`                                                    |
-| `Group Admin`    | Instructors, people who can manage a group                                                   |
-| `Group Members`  | People who are in the group                                                                  |
-| `Polls`          | Lessons, they comprise of multiple `Questions`                                               |
-| `Poll Viewers`   | People who have access to look at the poll, may or may not have answered the `Questions`     |
-| `Questions`      | Part of `Polls`                                                                              |
-| `Login`          | Logging into a Poll Buddy Account                                                            |
-| `Register`       | Registering for a Poll Buddy Account                                                         |
+| Term              | What it refers to                                                                            |
+|-------------------|----------------------------------------------------------------------------------------------|
+| `People`          | Users, Students, someone registered on Poll Buddy                                            |
+| `Groups`          | Classes, can contain `Polls` and `People`                                                    |
+| `Group Admin`     | Instructors, people who can manage a group                                                   |
+| `Group Members`   | People who are in the group                                                                  |
+| `Polls`           | Lessons, they comprise of multiple `Questions`                                               |
+| `Poll Viewers`    | People who have access to look at the poll, may or may not have answered the `Questions`     |
+| `Questions`       | Part of `Polls`                                                                              |
+| `Login`           | Logging into a Poll Buddy Account                                                            |
+| `Register`        | Registering for a Poll Buddy Account                                                         |
+| `Development Mode`| Running the app in development rather than production mode. Also called dev mode for short   |
 
 # Design Guide
 
