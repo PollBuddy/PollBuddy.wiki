@@ -67,7 +67,7 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       * Optional, user `_id`s that are allowed to use this code to join
     * UseCounter
       * Int, starts at 0 and counts up each time it's used.
-  * Users: Array
+  * Members: Array
     * User `_id`s
   * Admins: Array
     * User `_id`s
