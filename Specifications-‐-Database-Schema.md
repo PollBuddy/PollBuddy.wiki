@@ -45,7 +45,7 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
     * This determines if a user is a site admin, which gives access to some protected areas of the site and other functionality. 
   * ResetPasswordToken: String
     * This is created when a user tries to reset their password through the "forgot password" functionality. It's created by the backend and consists of 64 randomly generated letters and numbers in the keyspace `A-Za-z0-9`. 
-  * ResetPasswordTokenExpiration: Date
+  * ResetPasswordTokenExpiration: Date Object
     * This is generated alongside `ResetPasswordToken`, and is set to the current (server) time + 1 hour. 
 * groups
   * _id: Auto generated MongoDB ID
@@ -113,6 +113,10 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       * NULL can be used to indicate the answer choice is open ended. This may change in the future.
     * CorrectAnswers: Array (can be omitted for no grading)
       * Contains subset of AnswerChoices
+    * MaxAllowedChoices: Int
+      * This determines the maximum number of answers that a user can provide.
+    * TimeLimit: Date Object
+      * This determines the latest point in time that a user is able to answer a question before being rejected. 
 * poll_answers
   * _id: Auto generated MongoDB ID
   * PollID: Poll's `_id`
