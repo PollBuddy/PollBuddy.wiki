@@ -2,6 +2,8 @@
 
 Our backend uses the testing framework [Jest](https://jestjs.io/). Jest allows us to write tests, create test suites, and also provides us different checking futures where we could test different values. Testing is important to Poll Buddy API to ensure everything works and to ensure the backend is running and is returning the right information at all times.
 
+This wiki pages gives you an overall view of writing, running tests and also a quick rundown of common syntax in a jest test file. Refer to the jest documentation for any further questions. Also reach out to me or look at already written test files to get more information on jest tests.
+ 
 ## Writing Tests
 
 ### Writing Router Tests
