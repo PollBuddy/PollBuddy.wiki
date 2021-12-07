@@ -10,6 +10,7 @@ Significantly more information to come
 5. [/api/users/register](#apiusersregister)
 6. [/api/users/register/rpi](#apiusersregisterrpi)
 7. [/api/users/logout](#apiuserslogout)
+8. [/api/users/me](#apiusersme)
 8. [/api/users/id/edit](#apiusersidedit)
 9. [/api/users/id](#apiusersid)
 10. [/api/users/id/groups](#apiusersidgroups)
