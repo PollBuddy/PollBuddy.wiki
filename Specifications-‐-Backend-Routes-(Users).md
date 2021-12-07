@@ -203,6 +203,32 @@ There are two ways to have an account with Poll Buddy, by registering through yo
     * {string} path - Express path
     * {callback} callback - function handler for route
 
+## /api/users/me
+### GET
+* This route is used to retrieve user information.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * On success:
+    * Status 200: `{ "result": "success", "data": {"Email": "<Email>", "EmailLocked": boolean, "FirstName": "<First Name>", "FirstNameLocked": boolean, 
+      "Groups": Array(Number of Groups), "LastName": "<Last Name>", "LastNameLocked": boolean, "Password": "<Encrypted Password>", "SchoolAffiliation": " 
+      <School Affiliation>", "UserName": "<User Name>", "UserNameLocked": boolean, "_id": "<id>"} }`
+  * On failure:
+    * Status 400: `{ "result": "failure", "error": "Error: Invalid User, Session ID does not match any user."}`
+* Parameters:
+  * {string} path - Express path
+  * {callback} callback - function handler for route
+
+### POST
+ * This route is not used. It is simply there to have some response to /api/users/me when using POST.
+ * GET Parameters: None
+ * POST Data: None
+ * Returns:
+   * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET."}`
+ * Parameters:
+   * {string} path - Express path
+   * {callback} callback - function handler for route
+
 ## /api/users/id/edit
 ### GET
 * This route is not used. It is simply there to have some response to /api/users/id/edit when using GET
