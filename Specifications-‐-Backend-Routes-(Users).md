@@ -245,12 +245,12 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * This route is used to modify user information
 * GET Parameters: None
 * POST Data:
-  * Action: string
   * FirstName: string
   * LastName: string
   * UserName: string
   * Email: string
   * Password: string
+  * LogOutEverywhere: boolean
   
 * Returns:
   * On success:
