@@ -131,6 +131,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
   * userName: string
   * email: string
   * password: string
+###
 | Property | Type | 
 | -------- | ----------- | 
 | firstName |  String | 
