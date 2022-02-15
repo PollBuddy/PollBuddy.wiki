@@ -74,6 +74,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 
 * Returns:
   * On success:
+###
 |Status|Description|
 |------|-----------|
 |200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`|
