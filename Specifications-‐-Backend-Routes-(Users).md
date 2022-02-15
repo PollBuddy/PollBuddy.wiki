@@ -172,6 +172,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * POST Data:
 ###
 | Property |  Type |
+|------|----------|
 | firstName |  String |
 | lastName |  String |
 | userName |  String (optional, ignored) |
