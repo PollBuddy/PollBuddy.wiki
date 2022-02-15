@@ -74,12 +74,13 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 
 * Returns:
   * On success:
-    * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`
-  * On failure:
-    * Status 401: `{ "result": "failure", "error": "Invalid credentials." }`
-    * Status 406: `{ "result": "failure", "error": "This account is associated with a school." }`
-    * Status 500: `{ "result": "failure", "error": "An error occurred while validating login details." }`
-    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
+|Status|Description|
+|------|-----------|
+|200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`|
+|401|`{ "result": "failure", "error": "Invalid credentials." }`|
+|406|`{ "result": "failure", "error": "This account is associated with a school." }`|
+|500|`{ "result": "failure", "error": "An error occurred while validating login details." }`|
+|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for route
