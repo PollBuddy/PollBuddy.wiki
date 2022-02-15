@@ -131,6 +131,14 @@ There are two ways to have an account with Poll Buddy, by registering through yo
   * userName: string
   * email: string
   * password: string
+| Property | Type | 
+| -------- | ----------- | 
+| firstName |  String | 
+| lastName |  String |  
+| userName |  String |  
+| email |  String |  
+| password |  String | 
+
 * Returns:
   * On success:
     * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`
