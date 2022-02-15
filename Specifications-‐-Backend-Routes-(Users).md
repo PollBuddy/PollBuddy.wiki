@@ -255,12 +255,15 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * This route is used to modify user information
 * GET Parameters: None
 * POST Data:
-  * FirstName: string
-  * LastName: string
-  * UserName: string
-  * Email: string
-  * Password: string
-  * LogOutEverywhere: boolean
+###
+|Property|Type|
+|--------|----|
+|FirstName|String|
+|LastName|String|
+|UserName|String|
+|Email|String|
+|Password|String|
+|LogOutEverywhere|boolean|
   
 * Returns:
   * On success:
