@@ -126,11 +126,6 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * This route called by frontend internal JS as part of the registration with Poll Buddy process. Here, we set up some session details, validate data we were sent, save it in the database if success, and send errors if there's any problems.
 * GET Parameters: None
 * POST Data:
-  * firstName: string
-  * lastName: string
-  * userName: string
-  * email: string
-  * password: string
 ###
 | Property | Type | 
 | -------- | ----------- | 
