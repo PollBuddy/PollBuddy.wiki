@@ -71,9 +71,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 | ------------ | ----------- | ------------------------------------|
 | userNameEmail |  String | Can be either the user's username or email address. The backend will figure out which it is.|
 | password |  String | |
-  * userNameEmail: string
-    * Can be either the user's username or email address. The backend will figure out which it is.
-  * password: string
+
 * Returns:
   * On success:
     * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`
@@ -172,10 +170,12 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * This route is called by frontend internal JS as part of the register with RPI process. At this point, the user is at /register/school/step2 in the frontend, and are now submitting registration data here for processing. We validate and save it in the database if success, and send errors if there's any problems.
 * GET Parameters: None
 * POST Data:
-  * firstName: string
-  * lastName: string
-  * userName: string (optional, ignored)
-  * email: string (optional, ignored)
+###
+| Property |  Type |
+| firstName |  String |
+| lastName |  String |
+| userName |  String (optional, ignored) |
+| email |  String (optional, ignored) |
   * Note: The optional ones are just here for consistency. Other school login systems may require those. The page in the frontend has fields that get auto-populated with this information for the user to see, but we do not want it to be overwritable, so that is why the field exists but is ignored. The backend stores an internal copy in the session that is used instead.
 * Returns:
   * On success:
