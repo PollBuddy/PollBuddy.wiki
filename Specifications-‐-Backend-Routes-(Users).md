@@ -80,6 +80,10 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 |Status|Description|
 |------|-----------|
 |200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`|
+  * On failure:
+###
+|Status|Description|
+|------|-----------|
 |401|`{ "result": "failure", "error": "Invalid credentials." }`|
 |406|`{ "result": "failure", "error": "This account is associated with a school." }`|
 |500|`{ "result": "failure", "error": "An error occurred while validating login details." }`|
@@ -144,12 +148,18 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 
 * Returns:
   * On success:
-    * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`
+###
+|Status|Description|
+|------|-----------|
+|200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`|
   * On failure:
-    * Status 400: `{ "result": "failure", "error": "This username is already in use." }`
-    * Status 400: `{ "result": "failure", "error": "This email is already in use." }`
-    * Status 400: `{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`
-    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
+###
+|Status|Description|
+|------|-----------|
+|400|`{ "result": "failure", "error": "This username is already in use." }`|
+|400|`{ "result": "failure", "error": "This email is already in use." }`|
+|400|`{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`| 
+|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for data received
