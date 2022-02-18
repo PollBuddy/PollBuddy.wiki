@@ -242,6 +242,52 @@ There are two ways to have an account with Poll Buddy, by registering through yo
    * {string} path - Express path
    * {callback} callback - function handler for route
 
+## /api/users/me/edit
+### GET
+* This route is not used. It is simply there to have some response to /api/users/me/edit when using GET.
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * Status 405: { "result": "failure", "error": "GET is not available for this route. Use POST."}
+* Parameters:
+  * {string} path - Express path
+  * {callback} callback - function handler for route
+
+### POST
+ * This route is used to modify user information, non null parameters are set in the user's data
+ * GET Parameters: None
+ * POST Data:  Action: string, FirstName: string, LastName: string, UserName: string, Email: string, Password: string
+ * Returns:
+   * On success: Status 200
+   * On failure: 
+      * Status 400: { "result": "failure", "error": "Invalid Action | Add Field | Remove Field" }
+      * Status 500: { "result": "failure", "error": "Error updating database information"}
+
+ * Parameters:
+   * {string} path - Express path
+   * {callback} callback - function handler for route
+
+## /api/users/me/groups
+### GET
+* This route is used to retrieve all the groups this user is a part of
+* GET Parameters: None
+* POST Data: None
+* Returns:
+  * On success: Status 200
+  * On failure: Status 500: { "result": "failure", "error": "Error: Unable to retrieve groups from database" }
+* Parameters:
+  * {string} path - Express path
+  * {callback} callback - function handler for route
+
+### POST
+ * This route is not used. It is simply there to have some response to /api/users/me/groups when using POST.
+ * GET Parameters: None
+ * POST Data:  None
+ * Returns: Status 405: { "result": "failure", "error": "POST is not available for this route. Use GET."}
+ * Parameters:
+   * {string} path - Express path
+   * {callback} callback - function handler for route
+
 ## /api/users/id/edit
 ### GET
 * This route is not used. It is simply there to have some response to /api/users/id/edit when using GET
