@@ -3,17 +3,19 @@ Significantly more information to come
 
 ## Table of contents
 
-1. [Login/Registration Process](#loginregistration-process)
-2. [/api/users](#apiusers)
-3. [/api/users/login](#apiuserslogin)
-4. [/api/users/login/rpi](#apiusersloginrpi)
-5. [/api/users/register](#apiusersregister)
-6. [/api/users/register/rpi](#apiusersregisterrpi)
-7. [/api/users/logout](#apiuserslogout)
-8. [/api/users/me](#apiusersme)
-8. [/api/users/id/edit](#apiusersidedit)
-9. [/api/users/id](#apiusersid)
-10. [/api/users/id/groups](#apiusersidgroups)
+1.  [Login/Registration Process](#loginregistration-process)
+2.  [/api/users](#apiusers)
+3.  [/api/users/login](#apiuserslogin)
+4.  [/api/users/login/rpi](#apiusersloginrpi)
+5.  [/api/users/register](#apiusersregister)
+6.  [/api/users/register/rpi](#apiusersregisterrpi)
+7.  [/api/users/logout](#apiuserslogout)
+8.  [/api/users/me](#apiusersme)
+9.  [/api/users/me/edit](#apiusersmeedit)
+10. [/api/users/me/groups](#apiusersmegroups)
+11. [/api/users/id/edit](#apiusersidedit)
+12. [/api/users/id](#apiusersid)
+13. [/api/users/id/groups](#apiusersidgroups)
 
 ## Login/Registration Process
 The login and registration system is a bit complex out of necessity to handle the different ways of logging in and registering. This guide hopes to break that down into something more understandable.
@@ -142,18 +144,12 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 
 * Returns:
   * On success:
-###
-|Status|Description|
-|------|-----------|
-|200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`|
+    * Status 200: `{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`
   * On failure:
-###
-|Status|Description|
-|------|-----------|
-|400|`{ "result": "failure", "error": "This username is already in use." }`|
-|400|`{ "result": "failure", "error": "This email is already in use." }`|
-|400|`{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`|
-|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
+    * Status 400: `{ "result": "failure", "error": "This username is already in use." }`
+    * Status 400: `{ "result": "failure", "error": "This email is already in use." }`
+    * Status 400: `{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`
+    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for data received
