@@ -194,13 +194,19 @@ There are two ways to have an account with Poll Buddy, by registering through yo
   * Note: The optional ones are just here for consistency. Other school login systems may require those. The page in the frontend has fields that get auto-populated with this information for the user to see, but we do not want it to be overwritable, so that is why the field exists but is ignored. The backend stores an internal copy in the session that is used instead.
 * Returns:
   * On success:
-    * Status 200: `{ "result": "success", "data": {"firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`
+###
+|Status|Description|
+|------|-----------|
+|200|`{ "result": "success", "data": {"firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`|
   * On failure:
-    * Status 400: `{ "result": "failure", "error": "This username is already in use." }`
-    * Status 400: `{ "result": "failure", "error": "This email is already in use." }`
-    * Status 400: `{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`
-    * Status 500: `{ "result": "failure", "error": "An error occurred while communicating with the database." }`
-    * Status 500: `{ "result": "failure", "error": "Prerequisite data is not available." }`
+###
+|Status|Description|
+|------|-----------|
+|400|`{ "result": "failure", "error": "This username is already in use." }`|
+|400|`{ "result": "failure", "error": "This email is already in use." }`|
+|400|`{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`|
+|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
+|500|`{ "result": "failure", "error": "Prerequisite data is not available." }`|
 * Parameters:
     * {string} path - Express path
     * {callback} callback - function handler for data received
