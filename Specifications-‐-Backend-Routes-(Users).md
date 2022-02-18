@@ -248,7 +248,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * GET Parameters: None
 * POST Data: None
 * Returns:
-  * Status 405: { "result": "failure", "error": "GET is not available for this route. Use POST."}
+  * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST."}`
 * Parameters:
   * {string} path - Express path
   * {callback} callback - function handler for route
@@ -260,8 +260,8 @@ There are two ways to have an account with Poll Buddy, by registering through yo
  * Returns:
    * On success: Status 200
    * On failure: 
-      * Status 400: { "result": "failure", "error": "Invalid Action | Add Field | Remove Field" }
-      * Status 500: { "result": "failure", "error": "Error updating database information"}
+      * Status 400: `{ "result": "failure", "error": "Invalid Action | Add Field | Remove Field" }`
+      * Status 500: `{ "result": "failure", "error": "Error updating database information"}`
 
  * Parameters:
    * {string} path - Express path
@@ -274,7 +274,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 * POST Data: None
 * Returns:
   * On success: Status 200
-  * On failure: Status 500: { "result": "failure", "error": "Error: Unable to retrieve groups from database" }
+  * On failure: Status 500: `{ "result": "failure", "error": "Error: Unable to retrieve groups from database" }`
 * Parameters:
   * {string} path - Express path
   * {callback} callback - function handler for route
@@ -283,7 +283,7 @@ There are two ways to have an account with Poll Buddy, by registering through yo
  * This route is not used. It is simply there to have some response to /api/users/me/groups when using POST.
  * GET Parameters: None
  * POST Data:  None
- * Returns: Status 405: { "result": "failure", "error": "POST is not available for this route. Use GET."}
+ * Returns: Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET."}`
  * Parameters:
    * {string} path - Express path
    * {callback} callback - function handler for route
