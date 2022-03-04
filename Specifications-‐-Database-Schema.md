@@ -79,6 +79,8 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
   * Public: Boolean
     * Set to `true` if anonymous viewing and submission is allowed. Set to `false` to require users to be logged in to
       interact with this poll. Any group poll will set this to `false`.
+  * CloseTime: Date Object
+    * This determines the latest point in time that a user is able to answer a question before being rejected. 
   * ShortCodes: Array
     * Documents containing the following values:
     * Code: String
@@ -115,7 +117,7 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       * Contains subset of AnswerChoices
     * MaxAllowedChoices: Int
       * This determines the maximum number of answers that a user can provide.
-    * TimeLimit: Date Object
+    * CloseTime: Date Object
       * This determines the latest point in time that a user is able to answer a question before being rejected. 
 * poll_answers
   * _id: Auto generated MongoDB ID
