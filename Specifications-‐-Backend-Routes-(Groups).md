@@ -20,6 +20,7 @@ The base url for this route is `/api/groups`.
   - [POST /:id/users](#post-idusers)
   - [POST /:id/admins](#post-idadmins)
   - [POST /:id/join](#post-idjoin)
+  - [POST /:id/leave](#post-idleave)
 
 ## GET
 
@@ -235,6 +236,20 @@ Adds a user to the group
 | -------- | ----------- | ---- | ----- |
 | userID| The id of the user to be added. | String |  |
 | groupID| The id of the group to add the user to. | String |  |
+#### Response data:
+Status 200: "Success"
+Status 400: "Invalid user ID" or "Invalid group ID"
+Status 500: "An error occurred while accessing the database."
+
+***
+
+### POST /:id/leave
+Removes a user from the group
+#### Request body (Object):
+| Property | Description | Type | Notes |
+| -------- | ----------- | ---- | ----- |
+| userID| The id of the user to be removed. | String |  |
+| groupID| The id of the group to remove the user from. | String |  |
 #### Response data:
 Status 200: "Success"
 Status 400: "Invalid user ID" or "Invalid group ID"
