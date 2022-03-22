@@ -76,9 +76,12 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
   * Name: String
   * RequiresLogin: Boolean
     * Set to `true` if users are required to log in first before viewing and submitting the poll. Set to `false` to allow users to view and submit to the poll without being logged in.
+  * AllowSubmissions: Boolean
+    * Set to `true` to allow users to view and submit answers to the poll, `false` to hide the poll from view and prevent submissions. 
   * AllowResubmissions: Boolean
     * Set to `true` to allow logged in users to resubmit their answers, overwriting their old ones. Set to `false` to deny resubmissions. Polls that do not require login cannot use this option. 
-      interact with this poll. Any group poll will set this to `false`.
+  * ShowResults: Boolean
+    * Set to `true` to let poll users see results after their submission, `false` to only allow poll owners to view the results. 
   * CloseTime: Date Object
     * This determines the latest point in time that a user is able to answer a question before being rejected. Optional
   * ShortCodes: Array
