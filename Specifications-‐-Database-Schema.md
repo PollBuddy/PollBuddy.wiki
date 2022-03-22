@@ -71,16 +71,16 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
     * User `_id`s
   * Admins: Array
     * User `_id`s
-  * Polls: Array
-    * Poll `_id`s
 * polls
   * _id: Auto generated MongoDB ID
   * Name: String
-  * Public: Boolean
-    * Set to `true` if anonymous viewing and submission is allowed. Set to `false` to require users to be logged in to
+  * RequiresLogin: Boolean
+    * Set to `true` if users are required to log in first before viewing and submitting the poll. Set to `false` to allow users to view and submit to the poll without being logged in.
+  * AllowResubmissions: Boolean
+    * Set to `true` to allow logged in users to resubmit their answers, overwriting their old ones. Set to `false` to deny resubmissions. Polls that do not require login cannot use this option. 
       interact with this poll. Any group poll will set this to `false`.
   * CloseTime: Date Object
-    * This determines the latest point in time that a user is able to answer a question before being rejected. 
+    * This determines the latest point in time that a user is able to answer a question before being rejected. Optional
   * ShortCodes: Array
     * Documents containing the following values:
     * Code: String
@@ -97,28 +97,33 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
       * Optional, user `_id`s that are allowed to use this code to join
     * UseCounter
       * Int, starts at 0 and counts up each time it's used.
-  * Admins: Array
-    * User `_id`s
-    * Optional, only used if poll is not part of a group. In that case, all group admins are poll admins.
-  * Group: Group `_id`
+  * OwnerUser: User `_id`
+    * Optional, only used if poll is owned by a user
+    * Stores the user `_id` of the user that created and admins the poll
+  * OwnerGroup: Group `_id`
     * Optional, only used if poll is a part of a group
     * Stores the group `_id` of the group that the poll is a part of
   * Questions: Array
     * Documents containing the following information
     * _id: Auto generated MongoDB ID
-    * QuestionNumber: Positive Integer (polls start at 1)
     * Visible: Boolean
       * True if set as a question the student can see/answer, false if not.
     * QuestionText: String
-    * AnswerChoices: Array
-      * Strings
-      * NULL can be used to indicate the answer choice is open ended. This may change in the future.
-    * CorrectAnswers: Array (can be omitted for no grading)
-      * Contains subset of AnswerChoices
+    * Answers: Array
+      * Answer Objects
+        * _id: Auto generated MongoDB ID
+        * Content: Valid types like String, int, etc.
+          * NULL can be used to indicate the answer choice is open ended. This may change in the future.
+        * Correct: Boolean
+          * `true` if the answer is correct, `false` otherwise. 
     * MaxAllowedChoices: Int
       * This determines the maximum number of answers that a user can provide.
     * CloseTime: Date Object
-      * This determines the latest point in time that a user is able to answer a question before being rejected. 
+      * This determines the latest point in time that a user is able to answer a question before being rejected. Optional
+  * RandomizeQuestions: Boolean
+    * Determines whether or not questions should be randomized when shown to the users. `true` for random, `false` for the same order as in the admin view. 
+  * RandomizeAnswers: Boolean
+    * Determines whether or not answers should be randomized when shown to the users. `true` for random, `false` for the same order as in the admin view. 
 * poll_answers
   * _id: Auto generated MongoDB ID
   * PollID: Poll's `_id`
@@ -127,8 +132,9 @@ the code. Every effort is being made to make the code consistent with the Wiki. 
   * Answers: Array
     * Documents
     * QuestionID: String
-      * Question object's _id from Poll
-    * Answer: String
+      * Question object's `_id` from Poll
+    * Answers: Array
+      * Array of answer `_id`s that the user submitted
     * Correct: Boolean
       * Can be updated. Poll admin can optionally regrade answers if they have changed.
 
