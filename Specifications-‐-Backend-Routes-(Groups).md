@@ -10,6 +10,7 @@ The base url for this route is `/api/groups`.
   - [GET /:id/users](#get-idusers)
   - [GET /:id/admins](#get-idadmins)
   - [GET /:id/join](#get-idjoin)
+  - [GET /:id/leave](#get-idleave)
 - POST
   - [POST /new](#post-new)
   - [POST /:id/edit](#post-idedit)
@@ -126,6 +127,15 @@ Gets the Admin array of the group at the given group id
 ***
 
 ### GET /:id/join
+This route is not used. It only exists so endpoints are not dropped.
+#### Request body:
+_Empty_
+#### Response data (Object):
+Status 405: "GET is not available for this route. Use POST."
+
+***
+
+### GET /:id/leave
 This route is not used. It only exists so endpoints are not dropped.
 #### Request body:
 _Empty_
