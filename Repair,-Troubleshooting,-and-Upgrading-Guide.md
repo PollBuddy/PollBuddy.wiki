@@ -12,8 +12,11 @@ Run these commands to pull the latest images used in Poll Buddy.
 ```
 docker pull node:current
 docker pull node:current-alpine
+docker pull node:16-alpine
+docker pull node:16
 docker pull mongo:latest
 docker pull nginx:latest
+docker pull nginx:stable-alpine-perl
 docker pull influxdb:1.8
 docker pull grafana/grafana:latest
 ```
