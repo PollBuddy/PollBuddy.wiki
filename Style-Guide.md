@@ -81,6 +81,14 @@ router.get("/", function (req, res, next) {
 
 We are not currently using the HTML generation feature, but may explore it in the future. Please feel free to open an issue or PR. Our current focus is simply to have things documented in a standard and simplistic way. 
 
+## Error Container Popup
+
+| Styling        | Value                       | Notes                                           |
+|----------------|-----------------------------|-----------------------------------------------  |
+| border         |  border: 2px solid #e84e43; |                                                 |
+| background     |  background: #e83225;       | 
+| font           |  n/a                        | defaults to white (see fonts section)           |
+
 ## Wiki
 
 The Wiki documentation should have the same information as the code, but visually formatted and expanded upon. This would be a good spot to explain further how/why things are what they are, or other details that may not fit well in the code. Please feel free to add on examples/usages to the end as well. 
