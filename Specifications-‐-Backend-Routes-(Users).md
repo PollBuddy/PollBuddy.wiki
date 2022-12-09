@@ -1,24 +1,27 @@
-## Note
-Significantly more information to come
-
-## Table of contents
+# Table of Contents
 
 1.  [Login/Registration Process](#loginregistration-process)
-2.  [/api/users](#apiusers)
-3.  [/api/users/login](#apiuserslogin)
-4.  [/api/users/login/rpi](#apiusersloginrpi)
-5.  [/api/users/register](#apiusersregister)
-6.  [/api/users/register/rpi](#apiusersregisterrpi)
-7.  [/api/users/logout](#apiuserslogout)
-8.  [/api/users/me](#apiusersme)
-9.  [/api/users/me/edit](#apiusersmeedit)
-10. [/api/users/me/groups](#apiusersmegroups)
-11. [/api/users/id/edit](#apiusersidedit)
-12. [/api/users/id](#apiusersid)
-13. [/api/users/id/groups](#apiusersidgroups)
+2.  [/](#/)
+3.  [/login](#login)
+4.  [/login/rpi](#loginrpi)
+5.  [/register](#register)
+6.  [/register/rpi](#registerrpi)
+7.  [/logout](#logout)
+8.  [/me](#me)
+9.  [/me/edit](#meedit)
+10. [/me/groups](#megroups)
+11. [/forgotpassword/](#forgotpassword)
+12. [/forgotpassword/submit/](#forgotpasswordsubmit)
+13. [/forgotpassword/validate](#forgotpasswordvalidate)
+14. [/forgotpassword/change](#forgotpasswordchange)
+15. [/:id](#id)
+16. [/:id/edit](#idedit)
+17. [/:id/groups](#idgroups)
+
+***
 
 ## Login/Registration Process
-The login and registration system is a bit complex out of necessity to handle the different ways of logging in and registering. This guide hopes to break that down into something more understandable.
+The login and registration system is a bit complex out of necessity to handle the different methods that Poll Buddy offers. This guide hopes to break that this process down into something more understandable.
 
 There are two ways to have an account with Poll Buddy, by registering through your school, or through registering directly with Poll Buddy. Either method creates an equivalent account, but the school accounts have an extra attribute describing the school, and may have limitations on what details like your email or username are. In the future, we would like to make the school connection reversible, as well as able to be linked after registration, but this functionality is not currently available.
 
@@ -30,354 +33,734 @@ There are two ways to have an account with Poll Buddy, by registering through yo
 
 **If you want to log in with a school**, the process involves visiting `/login/school/` in the frontend, selecting a supported school from the dropdown menu, and then clicking submit. This will cause the frontend to redirect you to the backend at GET `/api/users/login/<school shortcode>`, which will redirect you to your select school's login page. After logging in with your school, you will get redirected back to GET `api/users/login/<school shortcode>`, where the backend will process the data from the school, configure some parameters, and redirect you to `/login/school/step2`. This page will get several variables in the URL, including your first/last name and username if successful, or an error message if not, which will be auto-populated on the page. This frontend page will handle displaying the error, or storing and using the data to finish the login process by redirecting to the groups page.
 
+***
 
-## /api/users/
-### GET
-* This route is not used. It is simply there to have some response to /api/users/
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * Status 405: `{ "result": "failure", "error": "Route is not available" }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+# Routes Overview
+The base url for this route is `/api/users`.
 
-### POST
-* This route is not used. It is simply there to have some response to /api/users/
-* GET Parameters: None
-* POST Data: None
-* Returns:
-    * Status 405: `{ "result": "failure", "error": "Route is not available" }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+## /
 
+### GET /
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+Call to debugRoute()
+<br> <br>
+### POST /
+This route is not used. It only exists so endpoints are not dropped.
+#### Response: 
+Call to debugRoute()
 
-## /api/users/login
-### GET
-* This route is not used. It is simply there to have some response to /api/users/login when using GET.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+***
 
-### POST
-* This route is called by frontend internal JS as part of the login with Poll Buddy process. It validates the login information, then sets up some session details and sends the frontend the relevant data.
-* GET Parameters: None
-* POST Data:
-###
-| Property | Type | Notes |
-| ------------ | ----------- | ------------------------------------|
-| userNameEmail |  String | Can be either the user's username or email address. The backend will figure out which it is.|
-| password |  String | |
+## /login
 
-* Returns:
-  * On success:
-###
-|Status|Description|
-|------|-----------|
-|200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" }`|
-  * On failure:
-###
-|Status|Description|
-|------|-----------|
-|401|`{ "result": "failure", "error": "Invalid credentials." }`|
-|406|`{ "result": "failure", "error": "This account is associated with a school." }`|
-|500|`{ "result": "failure", "error": "An error occurred while validating login details." }`|
-|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+### GET /login
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /login
+Leading to login with a Poll Buddy account
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userID (ObjectID) 
+- userData
+  - userNameEmail (String)
+  - password (String)
 
-## /api/users/login/rpi
-### GET
-* This route is hit by the user's browser as part of the login with RPI process. It bounces the user to the CAS login portal, then that returns here and we set up some session details and send the frontend the relevant data.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * On success:
-    * A browser redirect to `/login/school/step2` with GET parameters resembling our typical backend returned data format. See format below.
-    * `/login/school/step2?result=success&data={"firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>"}`
-  * On failure:
-    * A browser redirect to `/login/school/step2` with GET parameters resembling our typical error messages. Possible return values include:
-    * `/login/school/step2?result=failure&error=An error occurred while communicating with the database.`
-    * `/login/school/step2?result=failure&error=User is not registered.`
-    * `/login/school/step2?result=failure&error=User has not logged in with RPI.`
-* Parameters:
-    * {string} path - Express path
-    * {middleware} middleware - Express middleware to redirect the user to CAS
-    * {callback} callback - function handler for data received after CAS redirection
+Here is some sample code for a request:
+```json
+{
+  "userID": "629e82c92ff95f762ebd50e0",
+  "pollData": [
+     {
+        "UserNameEmail": "Test",
+        "Password": "Test"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok {}
 
-### POST
-* This route is not used. It is simply there to have some response to /api/users/login/rpi when using POST.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success"
+}
 
+```
 
-## /api/users/register
-### GET
-* This route is not used. It is simply there to have some response to /api/users/register when using GET.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-    * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+***
 
-### POST
-* This route called by frontend internal JS as part of the registration with Poll Buddy process. Here, we set up some session details, validate data we were sent, save it in the database if success, and send errors if there's any problems.
-* GET Parameters: None
-* POST Data:
-###
-| Property | Type | 
-| -------- | ----------- | 
-| firstName |  String | 
-| lastName |  String |  
-| userName |  String |  
-| email |  String |  
-| password |  String | 
+## /login/rpi
 
-* Returns:
-  * On success:
-###
-|Status|Description|
-|------|-----------|
-|200|`{ "result": "success", "data": { "firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`|
-  * On failure:
-###
-|Status|Description|
-|------|-----------|
-|400|`{ "result": "failure", "error": "This username is already in use." }`|
-|400|`{ "result": "failure", "error": "This email is already in use." }`|
-|400|`{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`| 
-|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for data received
+### GET /login/rpi
+Redirecting to login in with a RPI school account linked to Poll Buddy.
+#### Parameters: 
+- None
+#### Middlewares: 
+- rpi.bounce
+#### Request: 
+- userID (ObjectID) 
+- pollData
+  - cas_user (ID)
+  - cas_return_to (ID)
+  - userID (ObjectID)
 
+Here is some sample code for a request:
+```json
+{
+  "cas_user": "629e82c92ff95f762ebd50e0",
+  "cas_return_to": "629e82c92ff95f762ebd50e0",
+  "userID": "629e82c92ff95f762ebd50e0"
+}
+```
+#### Response: 
+- Redirect to RPI login page
+<br> <br>
+### POST /login/rpi
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "POST is not available for this route. Use GET."
 
-## /api/users/register/rpi
-### GET
-* This route is hit by the user's browser as part of the registration with RPI process. It bounces the user to the CAS login portal, then that returns here and we set up some session details, then bounce them to /register/school/step2 with some additional data requests to finalize the registration process.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * On success:
-    * A browser redirect to `/register/school/step2?result=success&userName=<username>&email=<email>&school=rpi`
-  * On failure:
-    * A browser redirect to `/register/school/step2?result=failure&error=User has not logged in with RPI.`
-* Parameters:
-    * {string} path - Express path
-    * {middleware} middleware - Express middleware to redirect the user to CAS
-    * {callback} callback - function handler for data received after CAS redirection
+***
 
-### POST
-* This route is called by frontend internal JS as part of the register with RPI process. At this point, the user is at /register/school/step2 in the frontend, and are now submitting registration data here for processing. We validate and save it in the database if success, and send errors if there's any problems.
-* GET Parameters: None
-* POST Data:
-###
-| Property |  Type |
-|------|----------|
-| firstName |  String |
-| lastName |  String |
-| userName |  String (optional, ignored) |
-| email |  String (optional, ignored) |
-  * Note: The optional ones are just here for consistency. Other school login systems may require those. The page in the frontend has fields that get auto-populated with this information for the user to see, but we do not want it to be overwritable, so that is why the field exists but is ignored. The backend stores an internal copy in the session that is used instead.
-* Returns:
-  * On success:
-###
-|Status|Description|
-|------|-----------|
-|200|`{ "result": "success", "data": {"firstName": "<First Name>", "lastName": "<Last Name>", "userName": "<Username>" } }`|
-  * On failure:
-###
-|Status|Description|
-|------|-----------|
-|400|`{ "result": "failure", "error": "This username is already in use." }`|
-|400|`{ "result": "failure", "error": "This email is already in use." }`|
-|400|`{ "result": "failure", "error": "Validation failed.", "data": (errorMsg obj with keys of firstName, lastName, etc. as relevant and with value of error message) }`|
-|500|`{ "result": "failure", "error": "An error occurred while communicating with the database." }`|
-|500|`{ "result": "failure", "error": "Prerequisite data is not available." }`|
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for data received
+## /register
 
+### GET /register
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /register
+Leading to register with a Poll Buddy account
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userID (ObjectID) 
+- body
+  - userName (String)
+  - email (String)
+  - password (String)
+  - firstName (String)
+  - lastName (String)
 
-## /api/users/logout
-### GET
-* This route is called by frontend internal JS as part of the logout process. It essentially just deletes the session's userData fields. The frontend should then clear out its own cache of those values, but this is not essential for the security of the logout process, it would just give a weird and bad user experience.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * Status 200: `{ "result": "success", "data": "User was logged out successfully." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+Here is some sample code for a request:
+```json
+{
+  "userID": "629e82c92ff95f762ebd50e0",
+  "body": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { data } where data contains first, last, and user name.
 
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "firstName": "John",
+        "lastName": "Smith",
+        "userName": "Test"
+     }
+  ]
+}
 
-### POST
-* This route is not used. It is simply there to have some response to /api/users/logout when using POST.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+```
 
-## /api/users/me
-### GET
-* This route is used to retrieve user information.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * On success:
-    * Status 200: `{ "result": "success", "data": {"Email": "<Email>", "EmailLocked": boolean, "FirstName": "<First Name>", "FirstNameLocked": boolean, 
-      "Groups": Array(Number of Groups), "LastName": "<Last Name>", "LastNameLocked": boolean, "Password": "<Encrypted Password>", "SchoolAffiliation": " 
-      <School Affiliation>", "UserName": "<User Name>", "UserNameLocked": boolean, "_id": "<id>"} }`
-  * On failure:
-    * Status 400: `{ "result": "failure", "error": "Error: Invalid User, Session ID does not match any user."}`
-* Parameters:
-  * {string} path - Express path
-  * {callback} callback - function handler for route
+***
 
-### POST
- * This route is not used. It is simply there to have some response to /api/users/me when using POST.
- * GET Parameters: None
- * POST Data: None
- * Returns:
-   * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET."}`
- * Parameters:
-   * {string} path - Express path
-   * {callback} callback - function handler for route
+## /register/rpi
 
-## /api/users/me/edit
-### GET
-* This route is not used. It is simply there to have some response to /api/users/me/edit when using GET.
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST."}`
-* Parameters:
-  * {string} path - Express path
-  * {callback} callback - function handler for route
+### GET /register/rpi
+Redirecting to register with a RPI school account linked to Poll Buddy.
+#### Parameters: 
+- None
+#### Middlewares: 
+- rpi.bounce
+#### Request: 
+- userName (String)
+- email (String)
+- cas_user (ID)
+- cas_return_to (ID)
+- userID (ObjectID)
 
-### POST
- * This route is used to modify user information, non null parameters are set in the user's data
- * GET Parameters: None
- * POST Data:  Action: string, FirstName: string, LastName: string, UserName: string, Email: string, Password: string
- * Returns:
-   * On success: Status 200
-   * On failure: 
-      * Status 400: `{ "result": "failure", "error": "Invalid Action | Add Field | Remove Field" }`
-      * Status 500: `{ "result": "failure", "error": "Error updating database information"}`
+Here is some sample code for a request:
+```json
+{
+  "username": "Test",
+  "email": "Test",
+  "cas_user": "629e82c92ff95f762ebd50e0",
+  "cas_return_to": "629e82c92ff95f762ebd50e0",
+  "userID": "629e82c92ff95f762ebd50e0"
+}
+```
+#### Response: 
+- Redirect to RPI login page
+<br> <br>
+### POST /register/rpi
+This route is not used. It only exists so endpoints are not dropped.
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userID (ObjectID) 
+- body
+  - userName (String)
+  - email (String)
+  - password (String)
+  - firstName (String)
+  - lastName (String)
 
- * Parameters:
-   * {string} path - Express path
-   * {callback} callback - function handler for route
+Here is some sample code for a request:
+```json
+{
+  "userID": "629e82c92ff95f762ebd50e0",
+  "body": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { data } where data contains first, last, and user name.
 
-## /api/users/me/groups
-### GET
-* This route is used to retrieve all the groups this user is a part of
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * On success: Status 200
-  * On failure: Status 500: `{ "result": "failure", "error": "Error: Unable to retrieve groups from database" }`
-* Parameters:
-  * {string} path - Express path
-  * {callback} callback - function handler for route
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "firstName": "John",
+        "lastName": "Smith",
+        "userName": "Test"
+     }
+  ]
+}
 
-### POST
- * This route is not used. It is simply there to have some response to /api/users/me/groups when using POST.
- * GET Parameters: None
- * POST Data:  None
- * Returns: Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET."}`
- * Parameters:
-   * {string} path - Express path
-   * {callback} callback - function handler for route
+```
 
-## /api/users/id/edit
-### GET
-* This route is not used. It is simply there to have some response to /api/users/id/edit when using GET
-* GET Parameters: None
-* POST Data: None
-* Returns:
-    * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+***
 
-### POST
-* This route is used to modify user information
-* GET Parameters: None
-* POST Data:
-###
-|Property|Type|
-|--------|----|
-|FirstName|String|
-|LastName|String|
-|UserName|String|
-|Email|String|
-|Password|String|
-|LogOutEverywhere|boolean|
-  
-* Returns:
-  * On success:
-    * Status 200
-  * On failure:
-    * Status 400
-    * Status 500
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+## /logout
 
-## /api/users/id
-### GET
-* _NOTE: This is a debug route, which will be only available when running in development mode soon._
-* This route is used to get the [full user information](https://github.com/PollBuddy/PollBuddy/wiki/Specifications-%E2%80%90-User-Data) stored in the database
-* GET Parameters: None
-* POST Data: None
-* Returns:
-  * On success: Status 200: `{ Username,eMail,Password,FirstName,LastName }`
-  * On failure: Status 500
-* Parameters:
-  * {string} path - Express path
-  * {callback} callback - function handler for route
+### GET /logout
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /logout
+Logging out a user
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userData
+  - userName (String)
+  - email (String)
+  - password (String)
+  - firstName (String)
+  - lastName (String)
 
-### POST
-* This route is not used. It is simply there to have some response to /api/users/id when using POST
-* GET Parameters: None
-* POST Data: None
-* Returns:
-    * Status 405: `{ "result": "failure", "error": "POST is not available for this route. Use GET." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+Here is some sample code for a request:
+```json
+{
+  "userData": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { "User was logged out successfully" } 
 
-## /api/users/id/groups
-### GET
-* This route is not used. It is simply there to have some response to /api/users/id/groups when using GET
-* GET Parameters: None
-* POST Data: None
-* Returns:
-    * Status 405: `{ "result": "failure", "error": "GET is not available for this route. Use POST." }`
-* Parameters:
-    * {string} path - Express path
-    * {callback} callback - function handler for route
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+}
 
-### POST
-TODO
+```
 
+***
 
+## /me
 
+### GET /me
+Retrieve user information
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userData
+  - userName (String)
+  - email (String)
+  - password (String)
+  - firstName (String)
+  - lastName (String)
 
+Here is some sample code for a request:
+```json
+{
+  "userID": "629e82c92ff95f762ebd50e0",
+  "body": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { data } 
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "firstName": "Test",
+        "firstNameLocked": user.FirstNameLocked,
+        "lastName": "Test",
+        "lastNameLocked": user.LastNameLocked,
+        "userName": "Test",
+        "userNameLocked": user.UserNameLocked,
+        "email": "Test",
+        "emailLocked": user.EmailLocked,
+        "schoolAffiliation": "Test"
+     }
+  ]
+}
+
+```
+
+<br> <br>
+### POST /me
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "POST is not available for this route. Use GET."
+
+***
+
+## /me/edit
+
+### GET /me/edit
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /me/edit
+Editing user information
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userData
+  - userName (String)
+  - email (String)
+  - password (String)
+  - firstName (String)
+  - lastName (String)
+
+Here is some sample code for a request:
+```json
+{
+  "userData": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { data } 
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "firstName": "Test",
+        "firstNameLocked": user.FirstNameLocked,
+        "lastName": "Test",
+        "lastNameLocked": user.LastNameLocked,
+        "userName": "Test",
+        "userNameLocked": user.UserNameLocked,
+        "email": "Test",
+        "emailLocked": user.EmailLocked,
+        "schoolAffiliation": "Test"
+     }
+  ]
+}
+
+```
+
+***
+
+## /me/groups
+
+### GET /me/groups
+Retrieve all the groups this user is apart of
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userData
+  - userName (String)
+  - email (String)
+  - password (String)
+  - firstName (String)
+  - lastName (String)
+
+Here is some sample code for a request:
+```json
+{
+  "userData": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { groups } 
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "group1": "Test"
+     }
+  ]
+}
+
+```
+
+<br> <br>
+### POST /me/groups
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "POST is not available for this route. Use GET."
+
+***
+
+## /forgotpassword/
+
+### GET /forgotpassword/
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /forgotpassword/
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "POST is not available for this route. Use GET."
+
+***
+
+## /forgotpassword/submit
+
+### GET /forgotpassword/submit
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /forgotpassword/submit
+Primes a users data to allow them to reset their password
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userName (String)
+- email (String)
+
+Here is some sample code for a request:
+```json
+{
+   "userName": "Test",
+   "email": "Test"
+   
+}
+```
+#### Response: 
+- Ok { } 
+
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+}
+
+```
+
+***
+
+## /forgotpassword/validate
+
+### GET /forgotpassword/validate
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /forgotpassword/validate
+Checks to see if a users has a matching resetPasswordToken, and then prompts them to reset their password
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userName (String)
+- resetPasswordToken (String)
+
+Here is some sample code for a request:
+```json
+{
+   "userName": "Test",
+   "resetPasswordToken": "Test"
+   
+}
+```
+#### Response: 
+- Ok { } 
+
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+}
+
+```
+
+***
+
+## /forgotpassword/change
+
+### GET /forgotpassword/change
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /forgotpassword/change
+Process of changing the password on a users account
+#### Parameters: 
+- None
+#### Middlewares: 
+- None
+#### Request: 
+- userName (String)
+- resetPasswordToken (String)
+- password (String)
+
+Here is some sample code for a request:
+```json
+{
+   "userName": "Test",
+   "resetPasswordToken": "Test",
+   "password": "Test"
+}
+```
+#### Response: 
+- Ok { } 
+
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+}
+
+```
+
+***
+
+## /:id
+
+### GET /:id
+Retrieve full user information
+#### Parameters: 
+- id (ObjectID)
+#### Middlewares: 
+- paramValidator
+#### Request: 
+- userID (ObjectID)
+
+Here is some sample code for a request:
+```json
+{
+  "userID": "629e82c92ff95f762ebd50e0"
+}
+```
+#### Response: 
+- Ok { data } 
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "firstName": "Test",
+        "firstNameLocked": user.FirstNameLocked,
+        "lastName": "Test",
+        "lastNameLocked": user.LastNameLocked,
+        "userName": "Test",
+        "userNameLocked": user.UserNameLocked,
+        "email": "Test",
+        "emailLocked": user.EmailLocked,
+        "schoolAffiliation": "Test"
+     }
+  ]
+}
+
+```
+
+<br> <br>
+### POST /:id
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "POST is not available for this route. Use GET."
+
+***
+
+## /:id/edit
+
+### GET /:id/edit
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "GET is not available for this route. Use POST."
+<br> <br>
+### POST /:id/edit
+Modifying user information
+#### Parameters: 
+- id (ObjectID)
+#### Middlewares: 
+- paramValidator
+#### Request: 
+- userID (ObjectID)
+- userData
+  - userName
+  - email
+  - password
+  - firstName 
+  - lastName
+
+Here is some sample code for a request:
+```json
+{
+   "userID": "629e82c92ff95f762ebd50e0",
+   "userData": [
+     {
+        "UserName": "Test",
+        "Email": "Test",
+        "Password": "Test",
+        "FirstName": "John",
+        "LastName": "Smith"
+     }
+   ]
+}
+```
+#### Response: 
+- Ok { } 
+
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+}
+
+```
+
+***
+
+## /:id/groups
+
+### GET /:id/groups
+Obtains the group of users by id, and returns a network response depending on whether the network communication was successful or not
+#### Parameters: 
+- id (ObjectID)
+#### Middlewares: 
+- paramValidator
+#### Request: 
+- userID (ObjectID)
+
+Here is some sample code for a request:
+```json
+{
+  "userID": "629e82c92ff95f762ebd50e0"
+}
+```
+#### Response: 
+- Ok { groups } where groups holds the group information
+Here is some sample code for a response:
+```json
+{
+  "ok": true,
+  "result": "success",
+  "data": [
+     {
+        "group1": "Test",
+     }
+  ]
+}
+
+```
+
+<br> <br>
+### POST /:id
+This route is not used. It only exists so endpoints are not dropped.
+#### Response:
+MethodNotAllowed: "POST is not available for this route. Use GET."
